@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A researcher-facing, interactive account of a Lean-checked collision in finite graph rewriting." />
+    <meta name="theme-color" content="#10110f" />
+    <link rel="icon" href="/research/dj-assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Discrete Jacobian Program" />
+    <meta property="og:description" content="Application-local reversibility does not force global injectivity." />
+    <meta property="og:url" content="https://edwinrosero.com/research/" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://edwinrosero.com/research/" />
+    <link rel="alternate" hreflang="en" href="https://edwinrosero.com/research/?lang=en" />
+    <link rel="alternate" hreflang="fr" href="https://edwinrosero.com/research/?lang=fr" />
+    <link rel="alternate" hreflang="es" href="https://edwinrosero.com/research/?lang=es" />
+    <link rel="alternate" hreflang="x-default" href="https://edwinrosero.com/research/" />
+    <title>The Discrete Jacobian Program</title>
+    <script>document.documentElement.classList.add("js-pending");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/research/dj-assets/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "The Discrete Jacobian Program",
+        "author": {"@type": "Person", "name": "Edwin Rosero"},
+        "datePublished": "2026-07-27",
+        "dateModified": "2026-08-03",
+        "inLanguage": ["en", "fr", "es"],
+        "url": "https://edwinrosero.com/research/",
+        "sameAs": [
+          "https://github.com/walkthroughwonder/discrete-jacobian",
+          "https://doi.org/10.5281/zenodo.21630926"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="nav shell">
+      <a class="mark" href="#top" data-i18n-aria="a11y.home">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="21" cy="7" r="3"/><circle cx="14" cy="21" r="3"/><path d="M9.5 8.5 12.8 18M18.5 8.5 15.2 18"/></svg>
+        <span>DISCRETE<br />JACOBIAN</span>
+      </a>
+      <nav aria-label="Main navigation" data-i18n-aria="a11y.nav">
+        <a href="#result" data-i18n="nav.result">Result</a>
+        <a href="#definitions" data-i18n="nav.definitions">Definitions</a>
+        <a href="#proof" data-i18n="nav.proof">Proof</a>
+        <a href="#computation" data-i18n="nav.computation">Computation</a>
+        <a href="#reproduce" data-i18n="nav.reproduce">Reproduce</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria="a11y.language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="nav-cta" href="https://github.com/walkthroughwonder/discrete-jacobian" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.source">Source</span> <b>↗</b></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero shell">
+        <div class="eyebrow reveal"><span></span><span data-i18n="hero.eyebrow">A Lean-checked collision in finite graph rewriting</span></div>
+        <h1 class="reveal delay-1" data-i18n-html="hero.title">Application-local reversibility<br /><em>does not force global injectivity.</em></h1>
+        <div class="hero-bottom reveal delay-2">
+          <p data-i18n-html="hero.deck">For the splice rule below, two non-isomorphic directed graph states have the same one-step successor <strong>up to vertex relabeling</strong>.</p>
+          <a class="round-link" href="#result" data-i18n-aria="a11y.explore"><span data-i18n-html="hero.explore">Explore<br />the result</span><b>↓</b></a>
+        </div>
+        <div class="hero-meta reveal delay-2">
+          <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Lean-checked</span></span>
+          <span class="evidence-chip"><span data-i18n="status.working">Working draft</span></span>
+          <span class="evidence-chip"><span data-i18n="status.review">Not peer reviewed</span></span>
+          <span class="hero-date">27.07.2026 — 03.08.2026</span>
+        </div>
+      </section>
+
+      <aside class="scope-note shell reveal" aria-label="Scope note" data-i18n-aria="a11y.scope">
+        <span data-i18n="scope.label">NOTE / 00</span>
+        <p data-i18n="scope.note">“Discrete Jacobian” is motivational language. This is an analogy—not a discretization of the Jacobian determinant and not a theorem about polynomial maps.</p>
+      </aside>
+
+      <section class="question shell reveal">
+        <p class="section-label" data-i18n="question.label">01 / The local–global question</p>
+        <div class="question-grid">
+          <p class="large-copy" data-i18n="question.lead">If every application of a rewrite can be uniquely reversed from its local output data, must the induced evolution on graph isomorphism classes be injective?</p>
+          <div>
+            <p data-i18n="question.answer">No. A rewrite can preserve vertex and edge counts, admit local undo data, and still erase which match produced the result.</p>
+            <p data-i18n="question.context">The project isolates this gap for finite directed graph rewriting and asks which stronger local conditions recover global rigidity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="collision-section">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div><p class="section-label light" data-i18n="collision.label">02 / The splice collision</p><h2 data-i18n-html="collision.title">Four matches.<br />One successor class.</h2></div>
+            <div class="head-copy">
+              <p data-i18n="collision.intro">Choose a source and one of its two matches. Apply the rule, inspect the named successor, then quotient by vertex relabeling.</p>
+              <div class="rule-display"><span>{(a,a), (b,c)}</span><i>→</i><span>{(a,b), (c,a)}</span></div>
+              <small data-i18n="collision.ruleNote">a, b, c distinct · injective matching</small>
+            </div>
+          </div>
+
+          <div class="lab reveal">
+            <div class="lab-toolbar">
+              <div class="state-switch" role="group" aria-label="Choose starting state" data-i18n-aria="a11y.state">
+                <button class="active" type="button" data-state="out"><span data-i18n="lab.state">State</span> S₁ <small data-i18n="lab.outStar">out-star</small></button>
+                <button type="button" data-state="in"><span data-i18n="lab.state">State</span> S₂ <small data-i18n="lab.inStar">in-star</small></button>
+              </div>
+              <div class="lab-status" aria-live="polite"><span class="pulse"></span><span id="statusText" data-i18n="lab.ready">Ready to rewrite</span></div>
+            </div>
+
+            <div class="match-row">
+              <span data-i18n="lab.chooseMatch">Choose matched edge</span>
+              <div id="matchSwitch" class="match-switch" role="group" aria-label="Choose matched edge" data-i18n-aria="a11y.match"></div>
+              <span class="match-hint" data-i18n="lab.loopFixed">loop match fixed at (0,0)</span>
+            </div>
+
+            <div class="graph-stage">
+              <div class="graph-panel source-panel">
+                <div class="panel-meta"><span><span data-i18n="lab.input">INPUT</span> / <b id="stateName">S₁</b></span><span id="stateType">LOOP ⊔ OUT-STAR</span></div>
+                <svg id="sourceGraph" class="graph" viewBox="0 0 420 280" role="img" aria-label="Starting directed graph" data-i18n-aria="a11y.sourceGraph">
+                  <defs><marker id="arrowSource" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" /></marker></defs>
+                  <g class="edges"></g><g class="nodes"></g>
+                </svg>
+                <div class="formula" id="sourceFormula">{(0,0), (1,2), (1,3)}</div>
+              </div>
+
+              <div class="rewrite-control">
+                <button id="rewriteButton" class="rewrite-button" type="button"><span data-i18n="lab.apply">Apply ρ</span><b>ρ</b></button>
+                <p id="actionHint" data-i18n="lab.actionHint">replace the matched pair</p>
+              </div>
+
+              <div class="graph-panel result-panel">
+                <div class="panel-meta"><span id="resultHeading"><span data-i18n="lab.output">OUTPUT</span> / T</span><span id="resultType" data-i18n="lab.awaiting">AWAITING STEP</span></div>
+                <svg id="resultGraph" class="graph ghost" viewBox="0 0 420 280" role="img" aria-label="Resulting directed path" data-i18n-aria="a11y.resultGraph">
+                  <defs><marker id="arrowResult" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" /></marker></defs>
+                  <g class="edges"></g><g class="nodes"></g>
+                </svg>
+                <div class="formula" id="resultFormula">—</div>
+              </div>
+            </div>
+
+            <div class="lab-note"><span id="noteIndex">01</span><p id="labNote" data-i18n="lab.noteOut">The loop fixes a = 0. The out-star’s branching direction distinguishes S₁ from S₂.</p></div>
+            <div class="collision-tracker">
+              <span data-i18n="lab.tracker">Canonical class reached</span>
+              <div><b id="trackOut">S₁ → [P₄]</b><b id="trackIn">S₂ → [P₄]</b></div>
+              <strong id="trackerResult" aria-live="polite" data-i18n="lab.testBoth">Test both sources</strong>
+            </div>
+          </div>
+
+          <p class="iso-caption reveal" data-i18n="collision.caption">The named successors are not literally equal. After relabeling, all four are isomorphic to the displayed canonical representative [P₄].</p>
+
+          <div class="proof-in-brief reveal">
+            <article><b>01</b><span data-i18n="brief.nonisoLabel">DISTINCT SOURCES</span><h3 data-i18n="brief.nonisoTitle">S₁ ≄ S₂</h3><p data-i18n="brief.nonisoText">S₁ has a vertex of out-degree 2; S₂ has none. Out-degree is invariant under isomorphism.</p></article>
+            <article><b>02</b><span data-i18n="brief.successorLabel">SHARED CLASS</span><h3 data-i18n="brief.successorTitle">Succ(S₁)/≅ = Succ(S₂)/≅ = [P₄]</h3><p data-i18n="brief.successorText">Each source has two valid matches. Every one of the four successors is a directed four-path.</p></article>
+            <article><b>03</b><span data-i18n="brief.terminalLabel">TERMINAL IMAGE</span><h3 data-i18n="brief.terminalTitle">No loop, no next step</h3><p data-i18n="brief.terminalText">The rule requires a loop. Every successor is loop-free, giving unconditional mutual unreachability of the sources.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="definitions" class="definitions shell">
+        <div class="section-head reveal">
+          <div><p class="section-label" data-i18n="definitions.label">03 / Definitions and scope</p><h2 data-i18n-html="definitions.title">What “locally invertible”<br /><em>means here.</em></h2></div>
+          <p data-i18n="definitions.intro">A state is a finite multiset of ordered edges, considered up to vertex relabeling. Matches are injective; application uses DPO-style submultiset replacement.</p>
+        </div>
+        <div class="definition-grid reveal">
+          <article><div><span data-i18n="definitions.d1sCode">D1 / SYNTACTIC</span><b data-i18n="evidence.necessary">NECESSARY</b></div><h3 data-i18n="definitions.d1sTitle">No matched vertex is forgotten</h3><p data-i18n="definitions.d1sText">Every variable on the left also occurs on the right: vars(L) ⊆ vars(R).</p></article>
+          <article><div><span data-i18n="definitions.d1mCode">D1 / SEMANTIC</span><b data-i18n="evidence.primary">PRIMARY</b></div><h3 data-i18n="definitions.d1mTitle">Reverse readings agree at the comatch</h3><p data-i18n="definitions.d1mText">For an application, every reverse match supported on exactly the comatch edge instances reconstructs the same predecessor up to isomorphism.</p></article>
+          <article><div><span data-i18n="definitions.d2Code">D2 / CLOSURE</span><b data-i18n="evidence.system">SYSTEM</b></div><h3 data-i18n="definitions.d2Title">The reverse rule is legal too</h3><p data-i18n="definitions.d2Text">A rule set is D2-closed when it contains the reverse of each rule and both directions satisfy D1.</p></article>
+          <article><div><span data-i18n="definitions.d3Code">D3 / CENSUS</span><b data-i18n="evidence.analogy">ANALOGY</b></div><h3 data-i18n="definitions.d3Title">The signature action is unimodular</h3><p data-i18n="definitions.d3Text">The induced integer action on selected local counts has determinant ±1. The splice rule preserves vertex and edge counts exactly.</p></article>
+        </div>
+        <aside class="boundary-note reveal">
+          <span data-i18n="definitions.boundaryLabel">DEFINITIONAL BOUNDARY</span>
+          <p data-i18n="definitions.boundaryText">Semantic D1 is project-specific and weaker than context-preserving space-time reversibility. Undoability at a rule’s own comatch is a standard DPO fact; it must not be confused with injectivity of the global successor relation.</p>
+        </aside>
+        <aside class="boundary-note splice-d1-note reveal">
+          <span data-i18n="definitions.spliceProofLabel">SPLICE / UNBOUNDED HAND ARGUMENT</span>
+          <p data-i18n="definitions.spliceProofText">For the splice, semantic D1 holds without a size bound. In the exact two-edge comatch c→a→b, directed incidence uniquely identifies the shared vertex a; injectivity then identifies b and c. Reversing the comatch reconstructs the unique predecessor edges (a,a) and (b,c).</p>
+        </aside>
+      </section>
+
+      <section id="proof" class="formal-section">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div><p class="section-label light" data-i18n="proof.label">04 / Formal evidence</p><h2 data-i18n-html="proof.title">One result.<br /><em>Four evidence levels.</em></h2></div>
+            <p data-i18n="proof.intro">The site separates machine-checked facts from hand arguments, bounded experiments, and open questions.</p>
+          </div>
+
+          <div class="evidence-legend reveal" aria-label="Evidence levels" data-i18n-aria="a11y.evidence">
+            <span class="lean"><i></i><b data-i18n="evidence.lean">LEAN-CHECKED</b></span>
+            <span class="hand"><i></i><b data-i18n="evidence.hand">HAND PROOF</b></span>
+            <span class="bounded"><i></i><b data-i18n="evidence.bounded">BOUNDED COMPUTATION</b></span>
+            <span class="open"><i></i><b data-i18n="evidence.open">OPEN</b></span>
+          </div>
+
+          <div class="lean-card reveal">
+            <div class="lean-copy">
+              <span class="proof-status"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span>
+              <h3>SpliceCollision.lean</h3>
+              <p data-i18n="proof.leanText">The concrete model proves that both sources step, the sources are not isomorphic, and every successor of S₁ is isomorphic to every successor of S₂. It also proves terminality for successors of S₁. The file contains no <code>sorry</code>.</p>
+              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span data-i18n="proof.inspect">Inspect the Lean file</span> ↗</a>
+            </div>
+            <pre aria-label="Lean theorem excerpt" data-i18n-aria="a11y.code"><code><span>theorem</span> splice_collision :
+  (∃ t, RStep S1 t) ∧ (∃ t, RStep S2 t) ∧
+  (∀ t₁ t₂, RStep S1 t₁ → RStep S2 t₂ →
+    IsoTo t₁ t₂) ∧
+  ¬ IsoTo S1 S2 := <i>...</i></code></pre>
+          </div>
+
+          <div class="proof-scope reveal">
+            <article><span class="proof-status lean"><i></i><span data-i18n="proof.inLean">IN LEAN</span></span><ul><li data-i18n="proof.lean1">Concrete splice step relation</li><li data-i18n="proof.lean2">Non-isomorphism of S₁ and S₂</li><li data-i18n="proof.lean3">One shared successor isomorphism class</li><li data-i18n="proof.lean4">Terminality of S₁ successors</li></ul></article>
+            <article><span class="proof-status hand"><i></i><span data-i18n="proof.outsideLean">OUTSIDE THE LEAN FILE</span></span><ul><li data-i18n="proof.out1">Generic semantic-D1 infrastructure</li><li data-i18n="proof.out2">The general rigidity theorem</li><li data-i18n="proof.out3">The full computational search pipeline</li><li data-i18n="proof.out4">External peer review</li></ul></article>
+          </div>
+          <p class="technical-note reveal" data-i18n="proof.techNote">Technical note: Lean uses Finset (ℕ × ℕ); the search engine uses edge multisets. The flagship lies in their common no-parallel-edge fragment. The repository does not currently pin a Lean/Mathlib version.</p>
+        </div>
+      </section>
+
+      <section id="computation" class="computation shell">
+        <div class="section-head reveal">
+          <div><p class="section-label" data-i18n="computation.label">05 / Bounded computation</p><h2 data-i18n-html="computation.title">A finite census,<br /><em>with explicit limits.</em></h2></div>
+          <p data-i18n="computation.intro">The search enumerates a fixed universe of small binary-edge rules and states. Every number below is tier-stamped.</p>
+        </div>
+
+        <div class="numbers reveal">
+          <article><strong data-count="489">489</strong><span data-i18n="computation.rules">candidate rules</span><p data-i18n="computation.rulesNote">Classes A, B, and B+</p></article>
+          <article><strong data-count="238">238</strong><span data-i18n="computation.survivors">probe survivors</span><p data-i18n="computation.survivorsNote">Non-identity rules passing both D1 gates at ≤4V, ≤3E</p></article>
+          <article><strong data-count="52">52</strong><span data-i18n="computation.colliders43">stage-1 candidates at ≤4V, ≤3E</span><p data-i18n="computation.colliders43Note">50 independent; 2 downstream-only</p></article>
+          <article><strong data-count="182">182</strong><span data-i18n="computation.colliders44">candidates at ≤4V, ≤4E</span><p data-i18n="computation.colliders44Note">Mutual-orbit filtered; pair split not computed</p></article>
+        </div>
+
+        <div class="results-table-wrap reveal">
+          <table>
+            <caption data-i18n="computation.tableCaption">Reported search tiers</caption>
+            <thead><tr><th data-i18n="computation.tier">Tier</th><th data-i18n="computation.population">Population</th><th data-i18n="computation.result">Result</th><th data-i18n="computation.qualifier">Qualifier</th></tr></thead>
+            <tbody>
+              <tr><td>≤4V, ≤3E</td><td data-i18n="computation.row1pop">238 probe survivors</td><td data-i18n="computation.row1result">50 rules with ≥1 bounded-INDEPENDENT pair; 2 additional DOWNSTREAM-only candidates</td><td data-i18n="computation.row1note">86 independent pairs detected; 77 examples serialized</td></tr>
+              <tr><td data-i18n="computation.censusTier">Census-preserving subset</td><td>105</td><td data-i18n="computation.row2result">16 independent + 2 downstream-only</td><td data-i18n="computation.row2note">12 of the 18 are policy-independent at their colliding states</td></tr>
+              <tr><td>≤4V, ≤4E</td><td data-i18n="computation.row3pop">Same 238 survivors</td><td data-i18n="computation.row3result">182 min-successor collision candidates</td><td data-i18n="computation.row3note">Mutual-orbit filtered; INDEPENDENT/DOWNSTREAM split not computed</td></tr>
+              <tr><td>R2 / <span data-i18n="computation.multiway">multiway</span></td><td data-i18n="computation.row4pop">Archived selection of 226 one-rule systems</td><td data-i18n="computation.row4result">87 show merges</td><td data-i18n="computation.row4note">Exploratory run: seeds ≤4V/≤3E, depth ≤3, 300-state/seed and 6-vertex caps; current runner selection order is nondeterministic</td></tr>
+            </tbody>
+          </table>
+          <p data-i18n="computation.tableNote">These are finite-search results inside the stated rule universe—not asymptotic frequencies and not claims about graph-rewrite rules in general.</p>
+        </div>
+
+        <div class="pipeline reveal">
+          <article><span>01</span><h3 data-i18n="pipeline.enumerate">Enumerate</h3><p data-i18n="pipeline.enumerateText">Generate canonical rule representatives in classes A/B/B+.</p></article>
+          <article><span>02</span><h3 data-i18n="pipeline.gate">Gate</h3><p data-i18n="pipeline.gateText">Apply syntactic and semantic-D1 probes to the bounded state set.</p></article>
+          <article><span>03</span><h3 data-i18n="pipeline.classify">Classify</h3><p data-i18n="pipeline.classifyText">Canonicalize states and reject relabeling, orbit, and downstream artifacts.</p></article>
+          <article><span>04</span><h3 data-i18n="pipeline.verify">Verify</h3><p data-i18n="pipeline.verifyText">Replay certificates with an independently implemented, self-tested verifier.</p></article>
+        </div>
+      </section>
+
+      <section class="rigidity-section">
+        <div class="shell">
+          <p class="section-label light" data-i18n="rigidity.label">06 / Rigidity and open questions</p>
+          <blockquote class="reveal" data-i18n-html="rigidity.quote">History ambiguity is the exact obstruction<br /><em>in one direction.</em></blockquote>
+          <div class="rigidity-grid reveal">
+            <article class="theorem-card">
+              <span class="proof-status hand"><i></i><span data-i18n="evidence.hand">HAND PROOF</span></span>
+              <h3 data-i18n="rigidity.theorem">Rigidity theorem</h3>
+              <p data-i18n="rigidity.theoremText">If a rule is semantically D1 and history-unambiguous at every application, its one-step successor relation is injective on isomorphism classes, under every updating policy.</p>
+              <small data-i18n="rigidity.status">Elementary proof in PROOF_rigidity.md; not yet externally reviewed or Lean-formalized.</small>
+              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_rigidity.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a>
+            </article>
+            <div class="open-list">
+              <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.converse">The converse</h3><p data-i18n="rigidity.converseText">Does a suitably independent form of history ambiguity force an eventual collision?</p></article>
+              <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.goe">Dynamic Garden of Eden</h3><p data-i18n="rigidity.goeText">For an appropriate reverse-closed class of topology-changing systems, is surjectivity equivalent to pre-injectivity?</p></article>
+            </div>
+          </div>
+          <aside class="holdout-note reveal"><strong>55</strong><p data-i18n="rigidity.holdout">rules were history-ambiguous but rigid at ≤4V, ≤4E; all remained rigid in the ≤5V, ≤4E holdout. Naive ambiguity is therefore not sufficient in the tested range.</p></aside>
+        </div>
+      </section>
+
+      <section class="positioning shell">
+        <div class="section-head reveal">
+          <div><p class="section-label" data-i18n="positioning.label">07 / Positioning</p><h2 data-i18n-html="positioning.title">Adjacent to reversible dynamics.<br /><em>Outside its protected class.</em></h2></div>
+          <p data-i18n="positioning.intro">The contribution is a boundary example, not a claim to subsume existing graph-dynamics frameworks.</p>
+        </div>
+        <div class="position-grid reveal">
+          <article><span>ARRIGHI · COSTES · MAIGNAN / 2025</span><h3 data-i18n="positioning.stTitle">Space-time reversible graph rewriting</h3><p data-i18n="positioning.stText">They give sufficient local conditions in a context-preserving DAG/port-graph setting. The splice lies outside that class and demonstrates a failure mode when those protections are absent.</p><a href="https://arxiv.org/abs/2510.03296" target="_blank" rel="noopener noreferrer">arXiv:2510.03296 ↗</a></article>
+          <article><span>ARRIGHI · MARTIEL · PERDRIX / 2015</span><h3 data-i18n="positioning.cgdTitle">Reversible causal graph dynamics</h3><p data-i18n="positioning.cgdText">They assume global bijectivity and derive structural consequences for bounded-degree, time-varying graph dynamics—the converse direction from this project’s question.</p><a href="https://arxiv.org/abs/1502.04368" target="_blank" rel="noopener noreferrer">arXiv:1502.04368 ↗</a></article>
+          <article><span>GORARD · NAMUDURI · ARSIWALLA / 2020</span><h3 data-i18n="positioning.dpoTitle">DPO-style Wolfram-model semantics</h3><p data-i18n="positioning.dpoText">Their categorical treatment supplies the adhesive-category and double-pushout setting used as the project’s reference semantics.</p><a href="https://arxiv.org/abs/2010.02752" target="_blank" rel="noopener noreferrer">arXiv:2010.02752 ↗</a></article>
+        </div>
+      </section>
+
+      <section id="reproduce" class="reproduce-section">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div><p class="section-label light" data-i18n="reproduce.label">08 / Reproduce and inspect</p><h2 data-i18n-html="reproduce.title">Every claim has<br /><em>a trail.</em></h2></div>
+            <p data-i18n="reproduce.intro">The repository publishes search code, logs, certificates, an independent verifier, hand proofs, and the Lean formalization.</p>
+          </div>
+
+          <div class="terminal reveal">
+            <div class="terminal-top"><span>REPRODUCE.sh</span><button type="button" id="copyCommands" data-i18n="actions.copy">Copy</button></div>
+            <pre><code><span>$</span> cd phase1
+<span>$</span> python test_sanity.py
+<span>$</span> python verify_independent.py cert_flagship.json
+<span>$</span> python maxsweep.py</code></pre>
+            <p data-i18n="reproduce.toolchain">The Python checks require no third-party package. The repository publishes the zero-sorry Lean source, but does not pin lean-toolchain, lakefile, or a manifest; exact Lean replay from a clean clone is currently unavailable.</p>
+          </div>
+
+          <div class="artifact-grid reveal">
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_flagship.md" target="_blank" rel="noopener noreferrer"><span>01 / MD</span><h3 data-i18n="artifacts.hand">Hand proof</h3><p data-i18n="artifacts.handText">Human-checkable splice argument</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span>02 / LEAN</span><h3 data-i18n="artifacts.lean">Lean formalization</h3><p data-i18n="artifacts.leanText">Concrete proof source; replay toolchain unpinned</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/DEFINITIONS.md" target="_blank" rel="noopener noreferrer"><span>03 / MD</span><h3 data-i18n="artifacts.defs">Definitions</h3><p data-i18n="artifacts.defsText">D1/D2/D3 and collision regimes</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/RESULTS.md" target="_blank" rel="noopener noreferrer"><span>04 / DATA</span><h3 data-i18n="artifacts.results">Results and logs</h3><p data-i18n="artifacts.resultsText">Tier-stamped computational findings</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/phase1/verify_independent.py" target="_blank" rel="noopener noreferrer"><span>05 / PY</span><h3 data-i18n="artifacts.verifier">Independent verifier</h3><p data-i18n="artifacts.verifierText">Separate implementation with self-tests</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d/phase1" target="_blank" rel="noopener noreferrer"><span>06 / JSON</span><h3 data-i18n="artifacts.certs">Certificates</h3><p data-i18n="artifacts.certsText">13 distinct R1 + 1 deep R2</p><b>↗</b></a>
+            <a href="https://edwinrosero.com/research/app/" class="featured-artifact"><span>07 / WEBGL</span><h3 data-i18n="artifacts.lab">Multiway research lab</h3><p data-i18n="artifacts.labText">Open the related interactive Wolfram-model explorer</p><b>→</b></a>
+          </div>
+
+          <div class="citation reveal">
+            <div><p class="section-label" data-i18n="citation.label">Citation</p><h3 data-i18n="citation.title">Cite the registered release; use the concept DOI for all versions.</h3><p data-i18n="citation.note">Archived v1.0.0 predates the rigidity theorem. For that result, cite the pinned source commit below.</p></div>
+            <div class="citation-code"><pre id="citationText" data-i18n="citation.text">Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.0.0 — the splice collision (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.21630927
+Concept DOI (all versions): https://doi.org/10.5281/zenodo.21630926
+Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-grid">
+        <div><p class="footer-kicker" data-i18n="footer.program">THE DISCRETE JACOBIAN PROGRAM</p><h2 data-i18n-html="footer.title">Local data can be complete.<br />Global history can still be lost.</h2></div>
+        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian"><span data-i18n="footer.github">Research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
+      </div>
+      <div class="shell disclosure">
+        <p data-i18n="footer.disclosure">The repository discloses AI assistance (Claude, Anthropic) throughout the research and proof-engineering process.</p>
+      </div>
+      <div class="shell footer-bottom"><span data-i18n="footer.license">Open research · MIT licensed</span><span data-i18n="footer.status">Working draft · not peer reviewed</span><span>2026</span></div>
+    </footer>
+
+    <script src="/research/dj-assets/translations.js"></script>
+    <script src="/research/dj-assets/script.js"></script>
+  </body>
+</html>
