@@ -54,9 +54,9 @@
         review: "Not peer reviewed",
       },
       hero: {
-        eyebrow: "A Lean-checked collision in finite graph rewriting",
-        title: "Application-local reversibility<br /><em>does not force global injectivity.</em>",
-        deck: "For the splice rule below, two non-isomorphic directed graph states have the same one-step successor <strong>up to vertex relabeling</strong>.",
+        eyebrow: "THE DISCRETE JACOBIAN PROGRAM",
+        title: "Local data can be complete.<br /><em>Global history can still be lost.</em>",
+        deck: "Application-local reversibility does not force global injectivity. For the splice rule below, two non-isomorphic directed graph states have the same one-step successor <strong>up to vertex relabeling</strong>.",
         explore: "Explore<br />the result",
       },
       scope: {
@@ -339,9 +339,9 @@
         review: "Non évalué par les pairs",
       },
       hero: {
-        eyebrow: "Une collision vérifiée dans Lean en réécriture de graphes finis",
-        title: "La réversibilité locale à chaque application<br /><em>n’impose pas l’injectivité globale.</em>",
-        deck: "Pour la règle d’épissure (« splice ») ci-dessous, deux états de graphes orientés non isomorphes ont le même successeur en une étape <strong>à un renommage des sommets près</strong>.",
+        eyebrow: "LE PROGRAMME DU JACOBIEN DISCRET",
+        title: "Les données locales peuvent être complètes.<br /><em>L’historique global peut néanmoins se perdre.</em>",
+        deck: "La réversibilité locale à chaque application n’impose pas l’injectivité globale. Pour la règle d’épissure (« splice ») ci-dessous, deux états de graphes orientés non isomorphes ont le même successeur en une étape <strong>à un renommage des sommets près</strong>.",
         explore: "Explorer<br />le résultat",
       },
       scope: {
@@ -624,9 +624,9 @@
         review: "Sin revisión por pares",
       },
       hero: {
-        eyebrow: "Una colisión verificada en Lean en la reescritura de grafos finitos",
-        title: "La reversibilidad local de cada aplicación<br /><em>no impone la inyectividad global.</em>",
-        deck: "Para la regla de empalme («splice») que aparece abajo, dos estados no isomorfos de grafos dirigidos tienen el mismo sucesor de un paso <strong>salvo reetiquetado de vértices</strong>.",
+        eyebrow: "EL PROGRAMA DEL JACOBIANO DISCRETO",
+        title: "Los datos locales pueden estar completos.<br /><em>El historial global aun así puede perderse.</em>",
+        deck: "La reversibilidad local de cada aplicación no impone la inyectividad global. Para la regla de empalme («splice») que aparece abajo, dos estados no isomorfos de grafos dirigidos tienen el mismo sucesor de un paso <strong>salvo reetiquetado de vértices</strong>.",
         explore: "Explorar<br />el resultado",
       },
       scope: {

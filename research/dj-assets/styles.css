@@ -134,7 +134,7 @@ h1 {
   line-height: .89;
   letter-spacing: -.068em;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
 }
 h1 em, h2 em, blockquote em { color: var(--muted); font-style: normal; font-weight: 400; }
 .hero-bottom { display: flex; align-items: center; justify-content: flex-end; gap: 90px; }
