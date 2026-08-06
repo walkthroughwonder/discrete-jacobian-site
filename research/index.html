@@ -8,7 +8,7 @@
     <link rel="icon" href="/research/dj-assets/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="The Discrete Jacobian Program" />
-    <meta property="og:description" content="A unique local past can coexist with non-isomorphic causal histories." />
+    <meta property="og:description" content="At most one predecessor class can coexist with non-isomorphic causal histories." />
     <meta property="og:url" content="https://edwinrosero.com/research/" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,9 +33,9 @@
         "dateModified": "2026-08-05",
         "inLanguage": ["en", "fr", "es"],
         "url": "https://edwinrosero.com/research/",
-        "sameAs": [
-          "https://github.com/walkthroughwonder/discrete-jacobian",
-          "https://doi.org/10.5281/zenodo.21630926"
+        "isBasedOn": [
+          {"@type": "ScholarlyArticle", "name": "Original splice-collision release", "url": "https://doi.org/10.5281/zenodo.21630926"},
+          {"@type": "SoftwareSourceCode", "name": "Original Discrete Jacobian repository", "url": "https://github.com/walkthroughwonder/discrete-jacobian"}
         ]
       }
     </script>
@@ -72,11 +72,11 @@
         <div class="eyebrow reveal"><span></span><span data-i18n="hero.eyebrow">THE DISCRETE JACOBIAN PROGRAM</span></div>
         <h1 class="reveal delay-1" data-i18n-html="hero.title">Local data can be complete.<br /><em>Global history can still be lost.</em></h1>
         <div class="hero-bottom reveal delay-2">
-          <p data-i18n-html="hero.deck">The newest result separates two notions of reversibility. On the full unbounded two-vertex sector, <strong>one predecessor class per target</strong> can coexist with non-isomorphic complete causal histories.</p>
+          <p data-i18n-html="hero.deck">The newest result separates two notions of reversibility. On the full unbounded two-vertex sector, <strong>at most one predecessor class for any target</strong> can coexist with non-isomorphic complete causal histories.</p>
           <a class="round-link" href="#converse" data-i18n-aria="a11y.explore"><span data-i18n-html="hero.explore">Explore<br />the new result</span><b>↓</b></a>
         </div>
         <div class="hero-meta reveal delay-2">
-          <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Original core Lean-checked</span></span>
+          <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Lean-checked cores</span></span>
           <span class="evidence-chip"><span data-i18n="status.working">Working draft</span></span>
           <span class="evidence-chip"><span data-i18n="status.review">Not peer reviewed</span></span>
           <span class="hero-date">27.07.2026 — 05.08.2026</span>
@@ -173,12 +173,13 @@
           <div class="section-head reveal">
             <div>
               <p class="section-label light" data-i18n="converse.label">NEW RESULT / AI+ · CI−</p>
-              <h2 data-i18n-html="converse.title">One past per target.<br /><em>Two causal histories.</em></h2>
+              <h2 data-i18n-html="converse.title">At most one past class.<br /><em>Two causal histories.</em></h2>
             </div>
             <div class="head-copy">
-              <p data-i18n="converse.intro">On the unbounded sector 𝒟₂ of finite directed multigraphs supported on at most two vertices, exactly three rules in the declared 3→3 grammar have unique bare predecessors. Every one of them still admits complete chain and antichain histories with the same source and endpoint. Here 𝒟₂ names a domain, distinct from the project’s D2 closure condition below.</p>
+              <p data-i18n="converse.intro">On the unbounded sector 𝒟₂ of finite directed multigraphs supported on at most two vertices, exactly three rules in the declared 3→3 grammar have at most one bare predecessor class for every target. Every one still admits complete chain and antichain histories with the same source and endpoint. Here 𝒟₂ names a domain, distinct from the project’s D2 closure condition below.</p>
               <div class="converse-status">
                 <span class="evidence-chip checked"><i></i><span data-i18n="converse.proved">PROVED / UNBOUNDED 𝒟₂</span></span>
+                <span class="evidence-chip checked"><i></i><span data-i18n="converse.leanCore">LEAN FORM-3 CORE</span></span>
                 <span class="evidence-chip"><span data-i18n="converse.replay">EXACT OCCURRENCE REPLAY</span></span>
               </div>
             </div>
@@ -187,7 +188,7 @@
           <div class="axis-strip reveal" aria-label="The two independent research axes" data-i18n-aria="a11y.axes">
             <article>
               <span data-i18n="converse.aiCode">AI+</span>
-              <div><h3 data-i18n="converse.aiTitle">Ancestral injectivity</h3><p data-i18n="converse.aiText">Fix a target. All one-step predecessors in 𝒟₂ belong to one isomorphism class.</p></div>
+              <div><h3 data-i18n="converse.aiTitle">Ancestral injectivity</h3><p data-i18n="converse.aiText">Fix a target. Its one-step predecessor fiber in 𝒟₂ contains at most one isomorphism class.</p></div>
               <b data-i18n="converse.yes">YES</b>
             </article>
             <article>
@@ -206,7 +207,7 @@
                 <button type="button" data-ai-rule="124" aria-pressed="false">R₁₂₄</button>
               </div>
             </div>
-            <div class="delta-grid">
+            <div class="delta-grid" aria-live="polite" aria-atomic="true">
               <div class="rule-inspector">
                 <span class="micro-label" data-i18n="converse.selectedRule">SELECTED CANONICAL RULE</span>
                 <strong id="aiRuleName">binary-00053</strong>
@@ -214,7 +215,7 @@
                 <p id="aiRuleNote">One loop and both orientations become three loops.</p>
               </div>
               <div class="vector-inspector">
-                <span class="micro-label">Δ = RHS − LHS</span>
+                <span class="micro-label" data-i18n="converse.deltaFormula">Δ = RHS − LHS</span>
                 <div class="vector-labels" aria-hidden="true"><span>00</span><span>01</span><span>10</span><span>11</span></div>
                 <div class="vector" id="deltaVector" aria-label="Delta vector" data-i18n-aria="a11y.deltaVector"><b data-delta-value>+1</b><b data-delta-value>−1</b><b data-delta-value>−1</b><b data-delta-value>+1</b></div>
                 <span class="swap-arrow">σ ↕</span>
@@ -253,7 +254,8 @@
                   <div data-causal-phase="1"><span>e₀</span><code>(0, 2, 4) → (6, 7, 8)</code></div>
                   <div data-causal-phase="2"><span>e₁</span><code id="eventOneSupport">(1, 3, 5) → (9, 10, 11)</code></div>
                 </div>
-                <div class="produced-row"><span data-output-id="6"><b>6</b>00</span><span data-output-id="7"><b>7</b>00</span><span data-output-id="8"><b>8</b>11</span></div>
+                <div class="produced-row" aria-label="Outputs created by event zero" data-i18n-aria="a11y.outputs0"><span data-output-id="6" data-output-event="0"><b>6</b>00</span><span data-output-id="7" data-output-event="0"><b>7</b>00</span><span data-output-id="8" data-output-event="0"><b>8</b>11</span></div>
+                <div class="produced-row second-produced-row" aria-label="Outputs created by event one" data-i18n-aria="a11y.outputs1"><span data-output-id="9" data-output-event="1"><b>9</b>00</span><span data-output-id="10" data-output-event="1"><b>10</b>00</span><span data-output-id="11" data-output-event="1"><b>11</b>11</span></div>
               </div>
               <div class="causal-stage" aria-live="polite">
                 <div class="causal-events">
@@ -272,7 +274,7 @@
             <div class="endpoint-strip">
               <span><small data-i18n="converse.source">SOURCE</small><code>S = 2[00] + 2[01] + 2[10]</code></span><b>→ 2 × R₅₃ →</b><span><small data-i18n="converse.endpoint">TERMINAL ENDPOINT</small><code>T = 4[00] + 2[11]</code></span>
             </div>
-            <p class="lab-footnote" data-i18n="converse.historyCounts">Exact enumeration has layers [1, 8, 28]: four complete antichain histories and twenty-four complete chain histories. Two events and six live edges are sharp minima for this family.</p>
+            <p class="lab-footnote" data-i18n="converse.historyCounts">Exact enumeration has layers [1, 8, 28]: four complete antichain history classes and twenty-four complete chain history classes. Two events and six live edges are sharp minima for this family.</p>
           </article>
 
           <article class="research-lab boundary-lab reveal" aria-labelledby="boundaryTitle">
@@ -288,8 +290,8 @@
               <div class="boundary-panel" data-boundary-panel="d2">
                 <span class="boundary-kicker" data-i18n="converse.d2Kicker">TWO VERTICES / ONE GLOBAL SWAP</span>
                 <h4 data-i18n="converse.d2Title">Every inverse match uses the same unordered pair {0,1}.</h4>
-                <p data-i18n="converse.d2Text">The only two bindings are related by σ. When Δ = σΔ, both return t − Δ, so the bare predecessor class is unique throughout the unbounded sector 𝒟₂.</p>
-                <strong class="domain-verdict positive" data-i18n="converse.unique">UNIQUE PREDECESSOR CLASS</strong>
+                <p data-i18n="converse.d2Text">The only two bindings are related by σ. When Δ = σΔ, both return t − Δ, so every nonempty bare predecessor fiber in the unbounded sector 𝒟₂ contains one class.</p>
+                <strong class="domain-verdict positive" data-i18n="converse.unique">AT MOST ONE PREDECESSOR CLASS</strong>
               </div>
               <div class="boundary-panel" data-boundary-panel="ambient" hidden>
                 <span class="boundary-kicker" data-i18n="converse.d3Kicker">THREE VERTICES / MULTIPLE UNRELATED PAIRS</span>
@@ -336,6 +338,7 @@
 
           <div class="claim-boundary reveal">
             <article><span data-i18n="converse.provedLabel">WHAT IS ESTABLISHED</span><p data-i18n="converse.provedText">The unbounded 𝒟₂ delta criterion; the complete three-rule classification under explicit grammar caps; exact R₅₃ chain/antichain histories and sharp six-edge threshold; explicit three-vertex collisions; and the decorated-context obstruction under six stated hypotheses.</p></article>
+            <article><span data-i18n="converse.leanLabel">WHAT LEAN FORM-3 CHECKS</span><p data-i18n="converse.leanText">Lean checks the delta criterion, supported natural inverse reconstruction, the three distinct count-rule orbits, and the exact R₅₃ chain/antichain causal-poset witness. The generic ambient graph-match lift, six-edge width bound, R₇₇/R₁₂₄ fixtures, and global decorated-context obstruction remain outside Lean.</p></article>
             <article><span data-i18n="converse.notClaimedLabel">WHAT IS NOT CLAIMED</span><p data-i18n="converse.notClaimedText">No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft; the public archival theorem and certificate release for this newest result is pending.</p></article>
           </div>
         </div>
@@ -469,8 +472,8 @@
       <section id="reproduce" class="reproduce-section">
         <div class="shell">
           <div class="section-head reveal">
-            <div><p class="section-label light" data-i18n="reproduce.label">08 / Reproduce and inspect</p><h2 data-i18n-html="reproduce.title">Every claim has<br /><em>a trail.</em></h2></div>
-            <p data-i18n="reproduce.intro">The repository publishes search code, logs, certificates, an independent verifier, hand proofs, and the Lean formalization.</p>
+            <div><p class="section-label light" data-i18n="reproduce.label">08 / Original release artifacts</p><h2 data-i18n-html="reproduce.title">The original result has<br /><em>a public trail.</em></h2></div>
+            <p data-i18n="reproduce.intro">The links below reproduce the original splice and rigidity release. The newest AI+/CI− theorem and FORM-3 source are not represented by that DOI or repository and remain pending public archival release.</p>
           </div>
 
           <div class="terminal reveal">
@@ -493,7 +496,7 @@
           </div>
 
           <div class="citation reveal">
-            <div><p class="section-label" data-i18n="citation.label">Citation</p><h3 data-i18n="citation.title">Cite the registered release; use the concept DOI for all versions.</h3><p data-i18n="citation.note">Archived v1.0.0 predates the rigidity theorem. For that result, cite the pinned source commit below.</p></div>
+            <div><p class="section-label" data-i18n="citation.label">Citation / original release</p><h3 data-i18n="citation.title">Cite the registered original release only.</h3><p data-i18n="citation.note">The DOI below does not yet archive the newest AI+/CI− theorem or FORM-3. Archived v1.0.0 also predates the rigidity theorem; cite its pinned source commit where relevant.</p></div>
             <div class="citation-code"><pre id="citationText" data-i18n="citation.text">Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.0.0 — the splice collision (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.21630927
 Concept DOI (all versions): https://doi.org/10.5281/zenodo.21630926
 Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
@@ -505,7 +508,7 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
     <footer>
       <div class="shell footer-grid">
         <div><p class="footer-kicker" data-i18n="footer.program">THE DISCRETE JACOBIAN PROGRAM</p><h2 data-i18n-html="footer.title">Local data can be complete.<br />Global history can still be lost.</h2></div>
-        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian"><span data-i18n="footer.github">Original research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
+        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Original concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian"><span data-i18n="footer.github">Original research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
       </div>
       <div class="shell disclosure">
         <p data-i18n="footer.disclosure">The repository discloses AI assistance (Claude, Anthropic) throughout the research and proof-engineering process.</p>

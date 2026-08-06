@@ -416,7 +416,8 @@
     });
     document.querySelectorAll("[data-output-id]").forEach(token => {
       const id = Number(token.dataset.outputId);
-      token.classList.toggle("produced", phase >= 1);
+      const event = Number(token.dataset.outputEvent);
+      token.classList.toggle("produced", phase >= event + 1);
       token.classList.toggle("consumed-output", chain && phase >= 2 && id === 6);
     });
     document.querySelectorAll("[data-causal-phase]").forEach(row => {
