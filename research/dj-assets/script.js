@@ -8,7 +8,8 @@
     es: { en: "inglés", fr: "francés", es: "español" }
   };
   const catalog = window.DJ_I18N || {};
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileViewport = window.matchMedia("(max-width: 620px)");
   const svgNS = "http://www.w3.org/2000/svg";
 
   const canonical = {
@@ -52,11 +53,39 @@
     }
   };
 
+  const converseRules = {
+    53: {
+      name: "binary-00053",
+      lhs: "[00] + [01] + [10]",
+      rhs: "2[00] + [11]",
+      delta: [1, -1, -1, 1],
+      noteKey: "converse.rule53Note"
+    },
+    77: {
+      name: "binary-00077",
+      lhs: "[00] + [01] + [11]",
+      rhs: "2[01] + [10]",
+      delta: [-1, 1, 1, -1],
+      noteKey: "converse.rule77Note"
+    },
+    124: {
+      name: "binary-00124",
+      lhs: "2[01] + [10]",
+      rhs: "[00] + [01] + [11]",
+      delta: [1, -1, -1, 1],
+      noteKey: "converse.rule124Note"
+    }
+  };
+
   const ui = {
     lang: "en",
     state: "out",
     match: 0,
     phase: "ready",
+    converseRule: "53",
+    historyMode: "antichain",
+    historyPhase: 2,
+    boundaryMode: "d2",
     seen: new Set(),
     copyTimers: new Map()
   };
@@ -131,6 +160,7 @@
     }
     applyTranslations();
     renderLab();
+    renderConverse();
   }
 
   function svgElement(name, attributes = {}) {
@@ -327,6 +357,145 @@
     document.getElementById("rewriteButton").addEventListener("click", advanceExperiment);
   }
 
+  function formatDelta(value) {
+    if (value > 0) return `+${value}`;
+    if (value < 0) return `−${Math.abs(value)}`;
+    return "0";
+  }
+
+  function renderConverseRule() {
+    const rule = converseRules[ui.converseRule];
+    if (!rule) return;
+    document.querySelectorAll("[data-ai-rule]").forEach(button => {
+      const active = button.dataset.aiRule === ui.converseRule;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    const name = document.getElementById("aiRuleName");
+    const lhs = document.getElementById("aiRuleLhs");
+    const rhs = document.getElementById("aiRuleRhs");
+    const note = document.getElementById("aiRuleNote");
+    if (name) name.textContent = rule.name;
+    if (lhs) lhs.textContent = rule.lhs;
+    if (rhs) rhs.textContent = rule.rhs;
+    if (note) note.textContent = t(rule.noteKey);
+    document.querySelectorAll("[data-delta-value]").forEach((cell, index) => {
+      cell.textContent = formatDelta(rule.delta[index]);
+    });
+    const swapped = [rule.delta[3], rule.delta[2], rule.delta[1], rule.delta[0]];
+    document.querySelectorAll("[data-swap-value]").forEach((cell, index) => {
+      cell.textContent = formatDelta(swapped[index]);
+    });
+    const deltaNote = document.getElementById("deltaNote");
+    if (deltaNote) deltaNote.textContent = t("converse.deltaExplanation");
+  }
+
+  function renderHistory() {
+    const chain = ui.historyMode === "chain";
+    const phase = ui.historyPhase;
+    document.querySelectorAll("[data-history-mode]").forEach(button => {
+      const active = button.dataset.historyMode === ui.historyMode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    const secondSupport = document.getElementById("eventOneSupport");
+    const secondEventText = document.getElementById("secondEventText");
+    if (secondSupport) secondSupport.textContent = chain
+      ? "(6, 3, 5) → (9, 10, 11)"
+      : "(1, 3, 5) → (9, 10, 11)";
+    if (secondEventText) secondEventText.textContent = t(chain
+      ? "converse.chainSecond"
+      : "converse.antichainSecond");
+
+    const spentRoots = new Set();
+    if (phase >= 1) [0, 2, 4].forEach(id => spentRoots.add(id));
+    if (phase >= 2) (chain ? [3, 5] : [1, 3, 5]).forEach(id => spentRoots.add(id));
+    document.querySelectorAll("[data-occurrence-id]").forEach(token => {
+      token.classList.toggle("spent", spentRoots.has(Number(token.dataset.occurrenceId)));
+    });
+    document.querySelectorAll("[data-output-id]").forEach(token => {
+      const id = Number(token.dataset.outputId);
+      token.classList.toggle("produced", phase >= 1);
+      token.classList.toggle("consumed-output", chain && phase >= 2 && id === 6);
+    });
+    document.querySelectorAll("[data-causal-phase]").forEach(row => {
+      row.classList.toggle("is-active", phase >= Number(row.dataset.causalPhase));
+    });
+    document.querySelectorAll("[data-causal-event]").forEach(event => {
+      event.classList.toggle("is-active", phase > Number(event.dataset.causalEvent));
+    });
+    document.getElementById("causalEdge")?.classList.toggle("active", chain && phase >= 2);
+
+    const relation = document.getElementById("historyRelation");
+    const explanation = document.getElementById("historyExplanation");
+    if (phase === 0) {
+      if (relation) relation.textContent = "—";
+      if (explanation) explanation.textContent = t("converse.historyReady");
+    } else if (phase === 1) {
+      if (relation) relation.textContent = "…";
+      if (explanation) explanation.textContent = t("converse.historyAfterFirst");
+    } else if (chain) {
+      if (relation) relation.textContent = "e₀ < e₁";
+      if (explanation) explanation.textContent = t("converse.chainExplanation");
+    } else {
+      if (relation) relation.textContent = "∅";
+      if (explanation) explanation.textContent = t("converse.antichainExplanation");
+    }
+
+    const replay = document.getElementById("historyReplay");
+    if (replay) replay.textContent = t(phase === 0
+      ? "converse.runFirst"
+      : phase === 1
+        ? "converse.runSecond"
+        : "converse.resetReplay");
+  }
+
+  function renderBoundary() {
+    const ambient = ui.boundaryMode === "ambient";
+    document.querySelectorAll("[data-boundary-mode]").forEach(button => {
+      const active = button.dataset.boundaryMode === ui.boundaryMode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-boundary-panel]").forEach(panel => {
+      panel.hidden = panel.dataset.boundaryPanel !== ui.boundaryMode;
+    });
+    document.querySelector(".boundary-lab")?.classList.toggle("ambient-active", ambient);
+  }
+
+  function renderConverse() {
+    renderConverseRule();
+    renderHistory();
+    renderBoundary();
+  }
+
+  function setupConverse() {
+    document.querySelectorAll("[data-ai-rule]").forEach(button => {
+      button.addEventListener("click", () => {
+        ui.converseRule = button.dataset.aiRule;
+        renderConverseRule();
+      });
+    });
+    document.querySelectorAll("[data-history-mode]").forEach(button => {
+      button.addEventListener("click", () => {
+        ui.historyMode = button.dataset.historyMode;
+        ui.historyPhase = 2;
+        renderHistory();
+      });
+    });
+    document.getElementById("historyReplay")?.addEventListener("click", () => {
+      ui.historyPhase = (ui.historyPhase + 1) % 3;
+      renderHistory();
+    });
+    document.querySelectorAll("[data-boundary-mode]").forEach(button => {
+      button.addEventListener("click", () => {
+        ui.boundaryMode = button.dataset.boundaryMode;
+        renderBoundary();
+      });
+    });
+  }
+
   function setupCopy(buttonId, source, successKey) {
     const button = document.getElementById(buttonId);
     if (!button) return;
@@ -347,7 +516,7 @@
 
   function setupReveal() {
     const nodes = document.querySelectorAll(".reveal");
-    if (window.location.hash || !("IntersectionObserver" in window) || reducedMotion) {
+    if (window.location.hash || !("IntersectionObserver" in window) || motionPreference.matches || mobileViewport.matches) {
       nodes.forEach(node => node.classList.add("visible"));
       return;
     }
@@ -364,6 +533,7 @@
 
   function setupProgress() {
     const bar = document.querySelector(".scroll-progress span");
+    if (!bar || mobileViewport.matches || motionPreference.matches) return;
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
@@ -389,10 +559,12 @@
     ui.lang = preferredLanguage();
     setupLanguage();
     setupExperiment();
+    setupConverse();
     setupCopy("copyCommands", () => document.querySelector(".terminal pre").innerText, "actions.copied");
     setupCopy("copyCitation", "#citationText", "actions.copied");
     applyTranslations();
     renderLab();
+    renderConverse();
     setupReveal();
     setupProgress();
   }

@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A researcher-facing, interactive account of a Lean-checked collision in finite graph rewriting." />
+    <meta name="description" content="Interactive research on ancestral injectivity, causal invariance, and finite directed graph rewriting." />
     <meta name="theme-color" content="#10110f" />
     <link rel="icon" href="/research/dj-assets/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="The Discrete Jacobian Program" />
-    <meta property="og:description" content="Application-local reversibility does not force global injectivity." />
+    <meta property="og:description" content="A unique local past can coexist with non-isomorphic causal histories." />
     <meta property="og:url" content="https://edwinrosero.com/research/" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20260803-hero" />
+    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20260805-converse" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -30,7 +30,7 @@
         "headline": "The Discrete Jacobian Program",
         "author": {"@type": "Person", "name": "Edwin Rosero"},
         "datePublished": "2026-07-27",
-        "dateModified": "2026-08-03",
+        "dateModified": "2026-08-05",
         "inLanguage": ["en", "fr", "es"],
         "url": "https://edwinrosero.com/research/",
         "sameAs": [
@@ -52,7 +52,7 @@
       </a>
       <nav aria-label="Main navigation" data-i18n-aria="a11y.nav">
         <a href="#result" data-i18n="nav.result">Result</a>
-        <a href="#definitions" data-i18n="nav.definitions">Definitions</a>
+        <a href="#converse" data-i18n="nav.converse">AI / CI</a>
         <a href="#proof" data-i18n="nav.proof">Proof</a>
         <a href="#computation" data-i18n="nav.computation">Computation</a>
         <a href="#reproduce" data-i18n="nav.reproduce">Reproduce</a>
@@ -63,7 +63,7 @@
           <button type="button" data-lang="fr" aria-pressed="false">FR</button>
           <button type="button" data-lang="es" aria-pressed="false">ES</button>
         </div>
-        <a class="nav-cta" href="https://github.com/walkthroughwonder/discrete-jacobian" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.source">Source</span> <b>↗</b></a>
+        <a class="nav-cta" href="https://github.com/walkthroughwonder/discrete-jacobian" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.source">Original source</span> <b>↗</b></a>
       </div>
     </header>
 
@@ -72,14 +72,14 @@
         <div class="eyebrow reveal"><span></span><span data-i18n="hero.eyebrow">THE DISCRETE JACOBIAN PROGRAM</span></div>
         <h1 class="reveal delay-1" data-i18n-html="hero.title">Local data can be complete.<br /><em>Global history can still be lost.</em></h1>
         <div class="hero-bottom reveal delay-2">
-          <p data-i18n-html="hero.deck">Application-local reversibility does not force global injectivity. For the splice rule below, two non-isomorphic directed graph states have the same one-step successor <strong>up to vertex relabeling</strong>.</p>
-          <a class="round-link" href="#result" data-i18n-aria="a11y.explore"><span data-i18n-html="hero.explore">Explore<br />the result</span><b>↓</b></a>
+          <p data-i18n-html="hero.deck">The newest result separates two notions of reversibility. On the full unbounded two-vertex sector, <strong>one predecessor class per target</strong> can coexist with non-isomorphic complete causal histories.</p>
+          <a class="round-link" href="#converse" data-i18n-aria="a11y.explore"><span data-i18n-html="hero.explore">Explore<br />the new result</span><b>↓</b></a>
         </div>
         <div class="hero-meta reveal delay-2">
-          <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Lean-checked</span></span>
+          <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Original core Lean-checked</span></span>
           <span class="evidence-chip"><span data-i18n="status.working">Working draft</span></span>
           <span class="evidence-chip"><span data-i18n="status.review">Not peer reviewed</span></span>
-          <span class="hero-date">27.07.2026 — 03.08.2026</span>
+          <span class="hero-date">27.07.2026 — 05.08.2026</span>
         </div>
       </section>
 
@@ -164,6 +164,179 @@
             <article><b>01</b><span data-i18n="brief.nonisoLabel">DISTINCT SOURCES</span><h3 data-i18n="brief.nonisoTitle">S₁ ≄ S₂</h3><p data-i18n="brief.nonisoText">S₁ has a vertex of out-degree 2; S₂ has none. Out-degree is invariant under isomorphism.</p></article>
             <article><b>02</b><span data-i18n="brief.successorLabel">SHARED CLASS</span><h3 data-i18n="brief.successorTitle">Succ(S₁)/≅ = Succ(S₂)/≅ = [P₄]</h3><p data-i18n="brief.successorText">Each source has two valid matches. Every one of the four successors is a directed four-path.</p></article>
             <article><b>03</b><span data-i18n="brief.terminalLabel">TERMINAL IMAGE</span><h3 data-i18n="brief.terminalTitle">No loop, no next step</h3><p data-i18n="brief.terminalText">The rule requires a loop. Every successor is loop-free, giving unconditional mutual unreachability of the sources.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="converse" class="converse-section">
+        <div class="shell">
+          <div class="section-head reveal">
+            <div>
+              <p class="section-label light" data-i18n="converse.label">NEW RESULT / AI+ · CI−</p>
+              <h2 data-i18n-html="converse.title">One past per target.<br /><em>Two causal histories.</em></h2>
+            </div>
+            <div class="head-copy">
+              <p data-i18n="converse.intro">On the unbounded sector 𝒟₂ of finite directed multigraphs supported on at most two vertices, exactly three rules in the declared 3→3 grammar have unique bare predecessors. Every one of them still admits complete chain and antichain histories with the same source and endpoint. Here 𝒟₂ names a domain, distinct from the project’s D2 closure condition below.</p>
+              <div class="converse-status">
+                <span class="evidence-chip checked"><i></i><span data-i18n="converse.proved">PROVED / UNBOUNDED 𝒟₂</span></span>
+                <span class="evidence-chip"><span data-i18n="converse.replay">EXACT OCCURRENCE REPLAY</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="axis-strip reveal" aria-label="The two independent research axes" data-i18n-aria="a11y.axes">
+            <article>
+              <span data-i18n="converse.aiCode">AI+</span>
+              <div><h3 data-i18n="converse.aiTitle">Ancestral injectivity</h3><p data-i18n="converse.aiText">Fix a target. All one-step predecessors in 𝒟₂ belong to one isomorphism class.</p></div>
+              <b data-i18n="converse.yes">YES</b>
+            </article>
+            <article>
+              <span data-i18n="converse.ciCode">CI−</span>
+              <div><h3 data-i18n="converse.ciTitle">Causal-poset invariance</h3><p data-i18n="converse.ciText">Fix a source and endpoint. Complete schedules can induce non-isomorphic event orders.</p></div>
+              <b data-i18n="converse.no">NO</b>
+            </article>
+          </div>
+
+          <article class="research-lab delta-lab reveal" aria-labelledby="deltaTitle">
+            <div class="research-lab-head">
+              <div><span data-i18n="converse.lab01">LAB 01 / THE MULTIPLICITY TEST</span><h3 id="deltaTitle" data-i18n="converse.deltaTitle">Why exactly three rules survive</h3></div>
+              <div class="segmented-control" role="group" aria-label="Choose one of the three surviving rules" data-i18n-aria="a11y.rule">
+                <button type="button" class="active" data-ai-rule="53" aria-pressed="true">R₅₃</button>
+                <button type="button" data-ai-rule="77" aria-pressed="false">R₇₇</button>
+                <button type="button" data-ai-rule="124" aria-pressed="false">R₁₂₄</button>
+              </div>
+            </div>
+            <div class="delta-grid">
+              <div class="rule-inspector">
+                <span class="micro-label" data-i18n="converse.selectedRule">SELECTED CANONICAL RULE</span>
+                <strong id="aiRuleName">binary-00053</strong>
+                <div class="equation-row"><code id="aiRuleLhs">[00] + [01] + [10]</code><i>→</i><code id="aiRuleRhs">2[00] + [11]</code></div>
+                <p id="aiRuleNote">One loop and both orientations become three loops.</p>
+              </div>
+              <div class="vector-inspector">
+                <span class="micro-label">Δ = RHS − LHS</span>
+                <div class="vector-labels" aria-hidden="true"><span>00</span><span>01</span><span>10</span><span>11</span></div>
+                <div class="vector" id="deltaVector" aria-label="Delta vector" data-i18n-aria="a11y.deltaVector"><b data-delta-value>+1</b><b data-delta-value>−1</b><b data-delta-value>−1</b><b data-delta-value>+1</b></div>
+                <span class="swap-arrow">σ ↕</span>
+                <div class="vector" id="swapVector" aria-label="Vertex-swapped delta vector" data-i18n-aria="a11y.swappedVector"><b data-swap-value>+1</b><b data-swap-value>−1</b><b data-swap-value>−1</b><b data-swap-value>+1</b></div>
+              </div>
+              <div class="criterion-card">
+                <span class="micro-label" data-i18n="converse.criterion">UNBOUNDED 𝒟₂ CRITERION</span>
+                <strong>Δ = σΔ</strong>
+                <p id="deltaNote">Both injective bindings subtract the same change vector from a target, so they reconstruct the same predecessor vector.</p>
+                <span class="criterion-pass"><i></i><span data-i18n="converse.passes">PASSES FOR EVERY EDGE MULTIPLICITY</span></span>
+              </div>
+            </div>
+            <div class="grammar-strip">
+              <article><strong>136</strong><span data-i18n="converse.grammarTotal">canonical 3→3 rules in the declared grammar</span></article>
+              <article><strong>3</strong><span data-i18n="converse.grammarPass">and only three satisfy Δ = σΔ</span></article>
+              <article><strong>∞</strong><span data-i18n="converse.grammarBound">no edge-multiplicity bound in the theorem</span></article>
+            </div>
+            <p class="lab-footnote" data-i18n="converse.grammarScope">Declared grammar: untyped binary directed 3→3 rules; at most two variables; loops and multiplicity up to three allowed; same variable set on both sides; connected LHS; changed rules only; quotient by shared variable exchange and edge-slot symmetry.</p>
+          </article>
+
+          <article class="research-lab history-lab reveal" aria-labelledby="historyTitle">
+            <div class="research-lab-head">
+              <div><span data-i18n="converse.lab02">LAB 02 / EXACT OCCURRENCE CAUSALITY</span><h3 id="historyTitle" data-i18n="converse.historyTitle">Same endpoints, different causal order</h3></div>
+              <div class="segmented-control" role="group" aria-label="Choose a causal history" data-i18n-aria="a11y.history">
+                <button type="button" class="active" data-history-mode="antichain" aria-pressed="true" data-i18n="converse.antichain">Antichain</button>
+                <button type="button" data-history-mode="chain" aria-pressed="false" data-i18n="converse.chain">Chain</button>
+              </div>
+            </div>
+            <div class="history-grid">
+              <div class="occurrence-ledger">
+                <span class="micro-label" data-i18n="converse.rootOccurrences">ROOT OCCURRENCES / S = 2[00] + 2[01] + 2[10]</span>
+                <div class="occurrence-row" aria-label="Six root edge occurrences" data-i18n-aria="a11y.occurrences">
+                  <span data-occurrence-id="0"><b>0</b>00</span><span data-occurrence-id="1"><b>1</b>00</span><span data-occurrence-id="2"><b>2</b>01</span><span data-occurrence-id="3"><b>3</b>01</span><span data-occurrence-id="4"><b>4</b>10</span><span data-occurrence-id="5"><b>5</b>10</span>
+                </div>
+                <div class="event-supports">
+                  <div data-causal-phase="1"><span>e₀</span><code>(0, 2, 4) → (6, 7, 8)</code></div>
+                  <div data-causal-phase="2"><span>e₁</span><code id="eventOneSupport">(1, 3, 5) → (9, 10, 11)</code></div>
+                </div>
+                <div class="produced-row"><span data-output-id="6"><b>6</b>00</span><span data-output-id="7"><b>7</b>00</span><span data-output-id="8"><b>8</b>11</span></div>
+              </div>
+              <div class="causal-stage" aria-live="polite">
+                <div class="causal-events">
+                  <div class="causal-event" data-causal-event="0"><span>e₀</span><small data-i18n="converse.firstEvent">consumes roots 0, 2, 4</small></div>
+                  <div class="causal-edge" id="causalEdge" aria-hidden="true"><span>→</span></div>
+                  <div class="causal-event" data-causal-event="1"><span>e₁</span><small id="secondEventText">consumes disjoint roots 1, 3, 5</small></div>
+                </div>
+                <div class="history-verdict">
+                  <span class="micro-label" data-i18n="converse.causalRelation">CAUSAL RELATION</span>
+                  <strong id="historyRelation">∅</strong>
+                  <p id="historyExplanation">Neither event consumes output from the other; the two-event poset is an antichain.</p>
+                </div>
+                <button type="button" id="historyReplay" class="step-button" data-i18n="converse.resetReplay">Reset replay</button>
+              </div>
+            </div>
+            <div class="endpoint-strip">
+              <span><small data-i18n="converse.source">SOURCE</small><code>S = 2[00] + 2[01] + 2[10]</code></span><b>→ 2 × R₅₃ →</b><span><small data-i18n="converse.endpoint">TERMINAL ENDPOINT</small><code>T = 4[00] + 2[11]</code></span>
+            </div>
+            <p class="lab-footnote" data-i18n="converse.historyCounts">Exact enumeration has layers [1, 8, 28]: four complete antichain histories and twenty-four complete chain histories. Two events and six live edges are sharp minima for this family.</p>
+          </article>
+
+          <article class="research-lab boundary-lab reveal" aria-labelledby="boundaryTitle">
+            <div class="research-lab-head">
+              <div><span data-i18n="converse.lab03">LAB 03 / THE DOMAIN BOUNDARY</span><h3 id="boundaryTitle" data-i18n="converse.boundaryTitle">Why a third vertex breaks injectivity</h3></div>
+              <div class="segmented-control" role="group" aria-label="Compare the two-vertex and three-vertex domains" data-i18n-aria="a11y.boundary">
+                <button type="button" class="active" data-boundary-mode="d2" aria-pressed="true">𝒟₂</button>
+                <button type="button" data-boundary-mode="ambient" aria-pressed="false" data-i18n="converse.addVertex">+ VERTEX 2</button>
+              </div>
+            </div>
+            <div class="boundary-stage">
+              <div class="vertex-orbit" aria-hidden="true"><span>0</span><i>σ</i><span>1</span><span class="third-vertex">2</span></div>
+              <div class="boundary-panel" data-boundary-panel="d2">
+                <span class="boundary-kicker" data-i18n="converse.d2Kicker">TWO VERTICES / ONE GLOBAL SWAP</span>
+                <h4 data-i18n="converse.d2Title">Every inverse match uses the same unordered pair {0,1}.</h4>
+                <p data-i18n="converse.d2Text">The only two bindings are related by σ. When Δ = σΔ, both return t − Δ, so the bare predecessor class is unique throughout the unbounded sector 𝒟₂.</p>
+                <strong class="domain-verdict positive" data-i18n="converse.unique">UNIQUE PREDECESSOR CLASS</strong>
+              </div>
+              <div class="boundary-panel" data-boundary-panel="ambient" hidden>
+                <span class="boundary-kicker" data-i18n="converse.d3Kicker">THREE VERTICES / MULTIPLE UNRELATED PAIRS</span>
+                <h4 data-i18n="converse.d3Title">Different inverse matches can act on {0,1} and {1,2}.</h4>
+                <p data-i18n="converse.d3Text">Those local pairs are not connected by one global swap of the whole target. The R₅₃ target below therefore has two non-isomorphic five-edge predecessors.</p>
+                <div class="ambient-collision">
+                  <code>2[00] + [11] + [12] + [21]</code><b>→</b><code>2[00] + 2[11] + [22]</code><b>←</b><code>[00] + [01] + [10] + [11] + [22]</code>
+                </div>
+                <strong class="domain-verdict negative" data-i18n="converse.collision">ANCESTRY COLLISION AT FIVE EDGES</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="obstruction-block reveal">
+            <div class="obstruction-copy">
+              <span class="micro-label" data-i18n="converse.globalLabel">GLOBAL OBSTRUCTION / HAND PROOF</span>
+              <h3 data-i18n="converse.globalTitle">Bare global injectivity fails when arbitrary positive context is allowed.</h3>
+              <p data-i18n="converse.globalText">Place two rigidly tagged copies of the RHS inside one target Q. Reversing the left or right copy produces two predecessors. The tags pin every boundary role, so an isomorphism between those predecessors would force L = R—contradicting a genuinely state-changing rule.</p>
+              <ul class="hypothesis-list">
+                <li data-i18n="converse.hypBoundary">same persistent boundary</li>
+                <li data-i18n="converse.hypPositive">positive exact matching</li>
+                <li data-i18n="converse.hypContext">untouched arbitrary context</li>
+                <li data-i18n="converse.hypUntyped">unrestricted untyped finite domain</li>
+                <li data-i18n="converse.hypBare">bare target observation</li>
+                <li data-i18n="converse.hypChange">genuine change, L ≠ R</li>
+              </ul>
+            </div>
+            <div class="double-comatch" aria-label="Decorated double-comatch construction" data-i18n-aria="a11y.comatch">
+              <div><span>P₀</span><code>(L₀ + tags₀) ⊔ (R₁ + tags₁)</code></div><b>→</b><div class="target"><span>Q</span><code>(R₀ + tags₀) ⊔ (R₁ + tags₁)</code></div><b>←</b><div><span>P₁</span><code>(R₀ + tags₀) ⊔ (L₁ + tags₁)</code></div>
+            </div>
+          </div>
+
+          <div class="escape-block reveal">
+            <div class="escape-intro"><span class="micro-label" data-i18n="converse.escapeLabel">WHERE TO LOOK NEXT</span><h3 data-i18n="converse.escapeTitle">Six escape routes change a hypothesis, not the conclusion by fiat.</h3></div>
+            <div class="escape-grid">
+              <article><span>01</span><h4 data-i18n="converse.escapeTyped">Typed rules</h4><p data-i18n="converse.escapeTypedText">Let types prevent the duplicated comatches used by the obstruction.</p></article>
+              <article><span>02</span><h4 data-i18n="converse.escapeNegative">Negative or induced matching</h4><p data-i18n="converse.escapeNegativeText">Allow context to disable a match rather than remaining purely positive.</p></article>
+              <article><span>03</span><h4 data-i18n="converse.escapeWhole">Whole-state rules</h4><p data-i18n="converse.escapeWholeText">Match the complete state, eliminating arbitrary untouched context.</p></article>
+              <article><span>04</span><h4 data-i18n="converse.escapeSupport">Exact-support provenance</h4><p data-i18n="converse.escapeSupportText">Observe the target together with the exact RHS occurrence support.</p></article>
+              <article><span>05</span><h4 data-i18n="converse.escapeVertex">Vertex-changing interfaces</h4><p data-i18n="converse.escapeVertexText">Leave the same-persistent-boundary setting of the theorem.</p></article>
+              <article><span>06</span><h4 data-i18n="converse.escapeSector">Context-restricted sectors</h4><p data-i18n="converse.escapeSectorText">Work in a natural invariant domain, such as 𝒟₂, that excludes arbitrary tags.</p></article>
+            </div>
+          </div>
+
+          <div class="claim-boundary reveal">
+            <article><span data-i18n="converse.provedLabel">WHAT IS ESTABLISHED</span><p data-i18n="converse.provedText">The unbounded 𝒟₂ delta criterion; the complete three-rule classification under explicit grammar caps; exact R₅₃ chain/antichain histories and sharp six-edge threshold; explicit three-vertex collisions; and the decorated-context obstruction under six stated hypotheses.</p></article>
+            <article><span data-i18n="converse.notClaimedLabel">WHAT IS NOT CLAIMED</span><p data-i18n="converse.notClaimedText">No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft; the public archival theorem and certificate release for this newest result is pending.</p></article>
           </div>
         </div>
       </section>
@@ -332,7 +505,7 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
     <footer>
       <div class="shell footer-grid">
         <div><p class="footer-kicker" data-i18n="footer.program">THE DISCRETE JACOBIAN PROGRAM</p><h2 data-i18n-html="footer.title">Local data can be complete.<br />Global history can still be lost.</h2></div>
-        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian"><span data-i18n="footer.github">Research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
+        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian"><span data-i18n="footer.github">Original research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
       </div>
       <div class="shell disclosure">
         <p data-i18n="footer.disclosure">The repository discloses AI assistance (Claude, Anthropic) throughout the research and proof-engineering process.</p>
@@ -340,7 +513,7 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
       <div class="shell footer-bottom"><span data-i18n="footer.license">Open research · MIT licensed</span><span data-i18n="footer.status">Working draft · not peer reviewed</span><span>2026</span></div>
     </footer>
 
-    <script src="/research/dj-assets/translations.js?v=20260803-hero"></script>
-    <script src="/research/dj-assets/script.js"></script>
+    <script src="/research/dj-assets/translations.js?v=20260805-converse"></script>
+    <script src="/research/dj-assets/script.js?v=20260805-converse"></script>
   </body>
 </html>
