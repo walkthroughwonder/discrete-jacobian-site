@@ -1,7 +1,10 @@
-# The Discrete Jacobian — research site
+# Provenance Geometry — research site
 
 The standalone multilingual site for the research in
-[`walkthroughwonder/discrete-jacobian`](https://github.com/walkthroughwonder/discrete-jacobian).
+[`walkthroughwonder/provenance-geometry`](https://github.com/walkthroughwonder/provenance-geometry).
+
+Earlier releases and registered DOI citations retain the historical title
+*The Discrete Jacobian Program*.
 
 Production URL: <https://edwinrosero.com/research/>
 

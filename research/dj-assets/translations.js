@@ -8,9 +8,9 @@
         name: "English",
       },
       meta: {
-        title: "The Discrete Jacobian Program",
+        title: "Provenance Geometry",
         description: "A researcher-facing, interactive account of a Lean-checked collision in finite graph rewriting.",
-        ogTitle: "The Discrete Jacobian Program",
+        ogTitle: "Provenance Geometry",
         ogDescription: "Application-local reversibility does not force global injectivity.",
       },
       language: {
@@ -21,7 +21,7 @@
       },
       a11y: {
         skip: "Skip to content",
-        home: "Discrete Jacobian home",
+        home: "Provenance Geometry home",
         nav: "Main navigation",
         language: "Choose language",
         explore: "Explore the result",
@@ -54,14 +54,14 @@
         review: "Not peer reviewed",
       },
       hero: {
-        eyebrow: "THE DISCRETE JACOBIAN PROGRAM",
+        eyebrow: "PROVENANCE GEOMETRY",
         title: "Local data can be complete.<br /><em>Global history can still be lost.</em>",
         deck: "Application-local reversibility does not force global injectivity. For the splice rule below, two non-isomorphic directed graph states have the same one-step successor <strong>up to vertex relabeling</strong>.",
         explore: "Explore<br />the result",
       },
       scope: {
         label: "NOTE / 00",
-        note: "“Discrete Jacobian” is motivational language. This is an analogy—not a discretization of the Jacobian determinant and not a theorem about polynomial maps.",
+        note: "Provenance Geometry studies how local rewrite data preserves or loses global ancestry. Earlier releases used “Discrete Jacobian” as motivational language; neither name asserts a discretization of the Jacobian determinant or a theorem about polynomial maps.",
       },
       question: {
         label: "01 / The local–global question",
@@ -276,7 +276,7 @@
         copyFailed: "Could not copy",
       },
       footer: {
-        program: "THE DISCRETE JACOBIAN PROGRAM",
+        program: "PROVENANCE GEOMETRY",
         title: "Local data can be complete.<br />Global history can still be lost.",
         doi: "Concept DOI",
         github: "Research repository",
@@ -293,9 +293,9 @@
         name: "Français",
       },
       meta: {
-        title: "Le programme du jacobien discret",
+        title: "Géométrie de la provenance",
         description: "Présentation interactive destinée aux chercheurs d’une collision vérifiée dans Lean pour la réécriture de graphes finis.",
-        ogTitle: "Le programme du jacobien discret",
+        ogTitle: "Géométrie de la provenance",
         ogDescription: "La réversibilité locale à chaque application n’impose pas l’injectivité globale.",
       },
       language: {
@@ -306,7 +306,7 @@
       },
       a11y: {
         skip: "Aller au contenu",
-        home: "Accueil du Jacobien discret",
+        home: "Accueil de Géométrie de la provenance",
         nav: "Navigation principale",
         language: "Choisir la langue",
         explore: "Explorer le résultat",
@@ -339,14 +339,14 @@
         review: "Non évalué par les pairs",
       },
       hero: {
-        eyebrow: "LE PROGRAMME DU JACOBIEN DISCRET",
+        eyebrow: "GÉOMÉTRIE DE LA PROVENANCE",
         title: "Les données locales peuvent être complètes.<br /><em>L’historique global peut néanmoins se perdre.</em>",
         deck: "La réversibilité locale à chaque application n’impose pas l’injectivité globale. Pour la règle d’épissure (« splice ») ci-dessous, deux états de graphes orientés non isomorphes ont le même successeur en une étape <strong>à un renommage des sommets près</strong>.",
         explore: "Explorer<br />le résultat",
       },
       scope: {
         label: "NOTE / 00",
-        note: "« Jacobien discret » est une expression motivée par l’analogie. Il ne s’agit ni d’une discrétisation du déterminant jacobien ni d’un théorème sur les applications polynomiales.",
+        note: "La Géométrie de la provenance étudie comment les données locales de réécriture préservent ou perdent l’ascendance globale. Les premières versions employaient « Jacobien discret » comme langage de motivation ; aucun des deux noms n’affirme une discrétisation du déterminant jacobien ni un théorème sur les applications polynomiales.",
       },
       question: {
         label: "01 / La question locale–globale",
@@ -561,7 +561,7 @@
         copyFailed: "Copie impossible",
       },
       footer: {
-        program: "LE PROGRAMME DU JACOBIEN DISCRET",
+        program: "GÉOMÉTRIE DE LA PROVENANCE",
         title: "Les données locales peuvent être complètes.<br />L’historique global peut néanmoins se perdre.",
         doi: "DOI conceptuel",
         github: "Dépôt de recherche",
@@ -578,9 +578,9 @@
         name: "Español",
       },
       meta: {
-        title: "El programa del jacobiano discreto",
+        title: "Geometría de la procedencia",
         description: "Presentación interactiva para investigadores de una colisión verificada en Lean en la reescritura de grafos finitos.",
-        ogTitle: "El programa del jacobiano discreto",
+        ogTitle: "Geometría de la procedencia",
         ogDescription: "La reversibilidad local de cada aplicación no impone la inyectividad global.",
       },
       language: {
@@ -591,7 +591,7 @@
       },
       a11y: {
         skip: "Saltar al contenido",
-        home: "Inicio del Jacobiano discreto",
+        home: "Inicio de Geometría de la procedencia",
         nav: "Navegación principal",
         language: "Elegir idioma",
         explore: "Explorar el resultado",
@@ -624,14 +624,14 @@
         review: "Sin revisión por pares",
       },
       hero: {
-        eyebrow: "EL PROGRAMA DEL JACOBIANO DISCRETO",
+        eyebrow: "GEOMETRÍA DE LA PROCEDENCIA",
         title: "Los datos locales pueden estar completos.<br /><em>El historial global aun así puede perderse.</em>",
         deck: "La reversibilidad local de cada aplicación no impone la inyectividad global. Para la regla de empalme («splice») que aparece abajo, dos estados no isomorfos de grafos dirigidos tienen el mismo sucesor de un paso <strong>salvo reetiquetado de vértices</strong>.",
         explore: "Explorar<br />el resultado",
       },
       scope: {
         label: "NOTA / 00",
-        note: "«Jacobiano discreto» es una expresión motivada por la analogía. No se trata de una discretización del determinante jacobiano ni de un teorema sobre aplicaciones polinómicas.",
+        note: "La Geometría de la procedencia estudia cómo los datos locales de reescritura preservan o pierden la ascendencia global. Las primeras versiones usaban «Jacobiano discreto» como lenguaje motivador; ninguno de los dos nombres afirma una discretización del determinante jacobiano ni un teorema sobre aplicaciones polinómicas.",
       },
       question: {
         label: "01 / La cuestión local–global",
@@ -846,7 +846,7 @@
         copyFailed: "No se pudo copiar",
       },
       footer: {
-        program: "EL PROGRAMA DEL JACOBIANO DISCRETO",
+        program: "GEOMETRÍA DE LA PROCEDENCIA",
         title: "Los datos locales pueden estar completos.<br />El historial global aun así puede perderse.",
         doi: "DOI conceptual",
         github: "Repositorio de investigación",

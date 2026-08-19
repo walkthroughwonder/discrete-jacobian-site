@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#10110f" />
     <link rel="icon" href="/research/dj-assets/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="The Discrete Jacobian Program" />
+    <meta property="og:title" content="Provenance Geometry" />
     <meta property="og:description" content="Application-local reversibility does not force global injectivity." />
     <meta property="og:url" content="https://edwinrosero.com/research/" />
     <meta property="og:locale" content="en_US" />
@@ -17,7 +17,7 @@
     <link rel="alternate" hreflang="fr" href="https://edwinrosero.com/research/?lang=fr" />
     <link rel="alternate" hreflang="es" href="https://edwinrosero.com/research/?lang=es" />
     <link rel="alternate" hreflang="x-default" href="https://edwinrosero.com/research/" />
-    <title>The Discrete Jacobian Program</title>
+    <title>Provenance Geometry</title>
     <script>document.documentElement.classList.add("js-pending");</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,14 +27,14 @@
       {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
-        "headline": "The Discrete Jacobian Program",
+        "headline": "Provenance Geometry",
         "author": {"@type": "Person", "name": "Edwin Rosero"},
         "datePublished": "2026-07-27",
-        "dateModified": "2026-08-03",
+        "dateModified": "2026-08-19",
         "inLanguage": ["en", "fr", "es"],
         "url": "https://edwinrosero.com/research/",
         "sameAs": [
-          "https://github.com/walkthroughwonder/discrete-jacobian",
+          "https://github.com/walkthroughwonder/provenance-geometry",
           "https://doi.org/10.5281/zenodo.21630926"
         ]
       }
@@ -48,7 +48,7 @@
     <header class="nav shell">
       <a class="mark" href="#top" data-i18n-aria="a11y.home">
         <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="21" cy="7" r="3"/><circle cx="14" cy="21" r="3"/><path d="M9.5 8.5 12.8 18M18.5 8.5 15.2 18"/></svg>
-        <span>DISCRETE<br />JACOBIAN</span>
+        <span>PROVENANCE<br />GEOMETRY</span>
       </a>
       <nav aria-label="Main navigation" data-i18n-aria="a11y.nav">
         <a href="#result" data-i18n="nav.result">Result</a>
@@ -63,13 +63,13 @@
           <button type="button" data-lang="fr" aria-pressed="false">FR</button>
           <button type="button" data-lang="es" aria-pressed="false">ES</button>
         </div>
-        <a class="nav-cta" href="https://github.com/walkthroughwonder/discrete-jacobian" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.source">Source</span> <b>↗</b></a>
+        <a class="nav-cta" href="https://github.com/walkthroughwonder/provenance-geometry" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.source">Source</span> <b>↗</b></a>
       </div>
     </header>
 
     <main id="main">
       <section id="top" class="hero shell">
-        <div class="eyebrow reveal"><span></span><span data-i18n="hero.eyebrow">THE DISCRETE JACOBIAN PROGRAM</span></div>
+        <div class="eyebrow reveal"><span></span><span data-i18n="hero.eyebrow">PROVENANCE GEOMETRY</span></div>
         <h1 class="reveal delay-1" data-i18n-html="hero.title">Local data can be complete.<br /><em>Global history can still be lost.</em></h1>
         <div class="hero-bottom reveal delay-2">
           <p data-i18n-html="hero.deck">Application-local reversibility does not force global injectivity. For the splice rule below, two non-isomorphic directed graph states have the same one-step successor <strong>up to vertex relabeling</strong>.</p>
@@ -85,7 +85,7 @@
 
       <aside class="scope-note shell reveal" aria-label="Scope note" data-i18n-aria="a11y.scope">
         <span data-i18n="scope.label">NOTE / 00</span>
-        <p data-i18n="scope.note">“Discrete Jacobian” is motivational language. This is an analogy—not a discretization of the Jacobian determinant and not a theorem about polynomial maps.</p>
+        <p data-i18n="scope.note">Provenance Geometry studies how local rewrite data preserves or loses global ancestry. Earlier releases used “Discrete Jacobian” as motivational language; neither name asserts a discretization of the Jacobian determinant or a theorem about polynomial maps.</p>
       </aside>
 
       <section class="question shell reveal">
@@ -208,7 +208,7 @@
               <span class="proof-status"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span>
               <h3>SpliceCollision.lean</h3>
               <p data-i18n="proof.leanText">The concrete model proves that both sources step, the sources are not isomorphic, and every successor of S₁ is isomorphic to every successor of S₂. It also proves terminality for successors of S₁. The file contains no <code>sorry</code>.</p>
-              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span data-i18n="proof.inspect">Inspect the Lean file</span> ↗</a>
+              <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span data-i18n="proof.inspect">Inspect the Lean file</span> ↗</a>
             </div>
             <pre aria-label="Lean theorem excerpt" data-i18n-aria="a11y.code"><code><span>theorem</span> splice_collision :
   (∃ t, RStep S1 t) ∧ (∃ t, RStep S2 t) ∧
@@ -270,7 +270,7 @@
               <h3 data-i18n="rigidity.theorem">Rigidity theorem</h3>
               <p data-i18n="rigidity.theoremText">If a rule is semantically D1 and history-unambiguous at every application, its one-step successor relation is injective on isomorphism classes, under every updating policy.</p>
               <small data-i18n="rigidity.status">Elementary proof in PROOF_rigidity.md; not yet externally reviewed or Lean-formalized.</small>
-              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_rigidity.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a>
+              <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_rigidity.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a>
             </article>
             <div class="open-list">
               <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.converse">The converse</h3><p data-i18n="rigidity.converseText">Does a suitably independent form of history ambiguity force an eventual collision?</p></article>
@@ -310,12 +310,12 @@
           </div>
 
           <div class="artifact-grid reveal">
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_flagship.md" target="_blank" rel="noopener noreferrer"><span>01 / MD</span><h3 data-i18n="artifacts.hand">Hand proof</h3><p data-i18n="artifacts.handText">Human-checkable splice argument</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span>02 / LEAN</span><h3 data-i18n="artifacts.lean">Lean formalization</h3><p data-i18n="artifacts.leanText">Concrete proof source; replay toolchain unpinned</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/DEFINITIONS.md" target="_blank" rel="noopener noreferrer"><span>03 / MD</span><h3 data-i18n="artifacts.defs">Definitions</h3><p data-i18n="artifacts.defsText">D1/D2/D3 and collision regimes</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/RESULTS.md" target="_blank" rel="noopener noreferrer"><span>04 / DATA</span><h3 data-i18n="artifacts.results">Results and logs</h3><p data-i18n="artifacts.resultsText">Tier-stamped computational findings</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/phase1/verify_independent.py" target="_blank" rel="noopener noreferrer"><span>05 / PY</span><h3 data-i18n="artifacts.verifier">Independent verifier</h3><p data-i18n="artifacts.verifierText">Separate implementation with self-tests</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d/phase1" target="_blank" rel="noopener noreferrer"><span>06 / JSON</span><h3 data-i18n="artifacts.certs">Certificates</h3><p data-i18n="artifacts.certsText">13 distinct R1 + 1 deep R2</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_flagship.md" target="_blank" rel="noopener noreferrer"><span>01 / MD</span><h3 data-i18n="artifacts.hand">Hand proof</h3><p data-i18n="artifacts.handText">Human-checkable splice argument</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span>02 / LEAN</span><h3 data-i18n="artifacts.lean">Lean formalization</h3><p data-i18n="artifacts.leanText">Concrete proof source; replay toolchain unpinned</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/DEFINITIONS.md" target="_blank" rel="noopener noreferrer"><span>03 / MD</span><h3 data-i18n="artifacts.defs">Definitions</h3><p data-i18n="artifacts.defsText">D1/D2/D3 and collision regimes</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/RESULTS.md" target="_blank" rel="noopener noreferrer"><span>04 / DATA</span><h3 data-i18n="artifacts.results">Results and logs</h3><p data-i18n="artifacts.resultsText">Tier-stamped computational findings</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/provenance-geometry/blob/37302ea1feee5d86d30bc57f42dba0051597188d/phase1/verify_independent.py" target="_blank" rel="noopener noreferrer"><span>05 / PY</span><h3 data-i18n="artifacts.verifier">Independent verifier</h3><p data-i18n="artifacts.verifierText">Separate implementation with self-tests</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/provenance-geometry/tree/37302ea1feee5d86d30bc57f42dba0051597188d/phase1" target="_blank" rel="noopener noreferrer"><span>06 / JSON</span><h3 data-i18n="artifacts.certs">Certificates</h3><p data-i18n="artifacts.certsText">13 distinct R1 + 1 deep R2</p><b>↗</b></a>
             <a href="https://edwinrosero.com/research/app/" class="featured-artifact"><span>07 / WEBGL</span><h3 data-i18n="artifacts.lab">Multiway research lab</h3><p data-i18n="artifacts.labText">Open the related interactive Wolfram-model explorer</p><b>→</b></a>
           </div>
 
@@ -323,7 +323,7 @@
             <div><p class="section-label" data-i18n="citation.label">Citation</p><h3 data-i18n="citation.title">Cite the registered release; use the concept DOI for all versions.</h3><p data-i18n="citation.note">Archived v1.0.0 predates the rigidity theorem. For that result, cite the pinned source commit below.</p></div>
             <div class="citation-code"><pre id="citationText" data-i18n="citation.text">Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.0.0 — the splice collision (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.21630927
 Concept DOI (all versions): https://doi.org/10.5281/zenodo.21630926
-Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
+Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/provenance-geometry/tree/37302ea1feee5d86d30bc57f42dba0051597188d" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
           </div>
         </div>
       </section>
@@ -331,8 +331,8 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
 
     <footer>
       <div class="shell footer-grid">
-        <div><p class="footer-kicker" data-i18n="footer.program">THE DISCRETE JACOBIAN PROGRAM</p><h2 data-i18n-html="footer.title">Local data can be complete.<br />Global history can still be lost.</h2></div>
-        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian"><span data-i18n="footer.github">Research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
+        <div><p class="footer-kicker" data-i18n="footer.program">PROVENANCE GEOMETRY</p><h2 data-i18n-html="footer.title">Local data can be complete.<br />Global history can still be lost.</h2></div>
+        <div class="footer-links"><a href="https://doi.org/10.5281/zenodo.21630926"><span data-i18n="footer.doi">Concept DOI</span> ↗</a><a href="https://github.com/walkthroughwonder/provenance-geometry"><span data-i18n="footer.github">Research repository</span> ↗</a><a href="https://github.com/walkthroughwonder/provenance-geometry/issues"><span data-i18n="footer.comment">Comments and corrections</span> ↗</a></div>
       </div>
       <div class="shell disclosure">
         <p data-i18n="footer.disclosure">The repository discloses AI assistance (Claude, Anthropic) throughout the research and proof-engineering process.</p>
@@ -340,7 +340,7 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
       <div class="shell footer-bottom"><span data-i18n="footer.license">Open research · MIT licensed</span><span data-i18n="footer.status">Working draft · not peer reviewed</span><span>2026</span></div>
     </footer>
 
-    <script src="/research/dj-assets/translations.js?v=20260803-hero"></script>
+    <script src="/research/dj-assets/translations.js?v=20260819-rename"></script>
     <script src="/research/dj-assets/script.js"></script>
   </body>
 </html>
