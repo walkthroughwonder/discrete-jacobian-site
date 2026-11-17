@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20260803-hero" />
+    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20261006-provenance" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -147,6 +147,34 @@
                   <g class="edges"></g><g class="nodes"></g>
                 </svg>
                 <div class="formula" id="resultFormula">—</div>
+              </div>
+            </div>
+
+            <div class="provenance-panel">
+              <div class="provenance-toolbar">
+                <h3 data-i18n="lab.provenanceTitle">What the endpoint remembers</h3>
+                <button id="provenanceButton" type="button" aria-pressed="false" disabled data-i18n="lab.showProvenance">Show provenance</button>
+                <button id="undoButton" type="button" disabled data-i18n="lab.undo">Undo selected support</button>
+              </div>
+              <p id="supportSummary" aria-live="polite" data-i18n="lab.provenanceWaiting">Apply the rewrite to inspect its output support.</p>
+              <div id="supportDetails" class="support-details" hidden>
+                <p><span data-i18n="lab.supportLabel">Produced-edge support</span><code id="supportFormula"></code></p>
+                <p id="relabelRow" hidden><span data-i18n="lab.relabelLabel">Named → canonical vertices</span><code id="relabelMap"></code></p>
+              </div>
+              <div id="recoveryPanel" class="recovery-panel" hidden>
+                <div>
+                  <span class="recovery-label" data-i18n="lab.recoveryTitle">Recovered predecessor</span>
+                  <h4 id="recoveryStatus" aria-live="polite"></h4>
+                  <p id="recoveryNote"></p>
+                  <p class="inverse-scope" data-i18n="lab.inverseScope">This undo uses the inverse rule as an explanation. The forward splice rule still cannot act on a loop-free path.</p>
+                </div>
+                <div>
+                  <svg id="recoveryGraph" class="graph" viewBox="0 0 420 280" role="img" aria-label="Recovered predecessor">
+                    <defs><marker id="arrowRecovery" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" /></marker></defs>
+                    <g class="edges"></g><g class="nodes"></g>
+                  </svg>
+                  <div class="formula" id="recoveryFormula"></div>
+                </div>
               </div>
             </div>
 
@@ -340,7 +368,7 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
       <div class="shell footer-bottom"><span data-i18n="footer.license">Open research · MIT licensed</span><span data-i18n="footer.status">Working draft · not peer reviewed</span><span>2026</span></div>
     </footer>
 
-    <script src="/research/dj-assets/translations.js?v=20260819-rename"></script>
-    <script src="/research/dj-assets/script.js"></script>
+    <script src="/research/dj-assets/translations.js?v=20261006-provenance"></script>
+    <script src="/research/dj-assets/script.js?v=20261006-provenance"></script>
   </body>
 </html>

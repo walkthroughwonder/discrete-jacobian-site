@@ -12,6 +12,7 @@ Production URL: <https://edwinrosero.com/research/>
 
 - A researcher-facing account of the splice collision
 - An interactive named-successor → isomorphism-class experiment
+- Progressive SVG rewrites, an exact output-support toggle, and local inverse recovery
 - Explicit evidence labels: Lean-checked, hand proof, bounded computation, open
 - Complete English, French, and Spanish localization
 - Responsive, keyboard-accessible, reduced-motion-aware presentation
@@ -19,6 +20,13 @@ Production URL: <https://edwinrosero.com/research/>
 
 The mathematical source, proofs, certificates, logs, and Lean formalization remain
 in the separate research repository. This repository contains only the website.
+
+The provenance controls transport the produced-edge support through the displayed
+vertex relabeling. Undo reverses that exact support and displays the recovered
+predecessor; it does not add the inverse rule to the forward system. The four
+named matches give two decorated endpoint classes and one bare path class.
+The animation direction draws on [NANKA DEKIRU](https://esoragototv.com/tools/nanka-dekiru/index.html)
+examples S12 and S24; this implementation uses native SVG and Web Animations.
 
 ## Run locally
 

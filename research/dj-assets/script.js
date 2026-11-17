@@ -57,6 +57,8 @@
     state: "out",
     match: 0,
     phase: "ready",
+    provenance: false,
+    recovered: false,
     seen: new Set(),
     copyTimers: new Map()
   };
@@ -182,15 +184,31 @@
           y2: end.y - uy * 23
         });
       }
-      edge.setAttribute("class", `edge${hotEdges.has(index) ? " hot" : options.dimEdges ? " dim" : ""}`);
+      edge.setAttribute("class", `edge${hotEdges.has(index) ? " hot" : options.dimEdges ? " dim" : ""}${options.supportEdges?.includes(index) ? " support" : ""}`);
+      edge.dataset.from = String(from);
+      edge.dataset.to = String(to);
       edgeGroup.append(edge);
+      if (options.animate && !reducedMotion) {
+        const length = edge.getTotalLength();
+        edge.style.strokeDasharray = `${length} ${length}`;
+        edge.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
+          duration: 650, delay: index * 140, easing: "ease-out", fill: "backwards"
+        });
+      }
     });
 
     data.nodes.forEach(node => {
       const group = svgElement("g", {
         class: `node${node.hot ? " hot" : ""}`,
-        transform: `translate(${node.x} ${node.y})`
+        transform: `translate(${node.x} ${node.y})`,
+        "data-node": node.id
       });
+      if (node.id === options.supportVertex) {
+        group.append(svgElement("circle", { r: 28, class: "support-ring" }));
+        const label = svgElement("text", { x: 32, y: -22, class: "support-label" });
+        label.textContent = "a";
+        group.append(label);
+      }
       group.append(svgElement("circle", { r: 17 }));
       const text = svgElement("text");
       text.textContent = node.id;
@@ -207,6 +225,7 @@
   function buildMatchSwitch() {
     const container = document.getElementById("matchSwitch");
     const state = states[ui.state];
+    const focusedMatch = container.contains(document.activeElement) ? document.activeElement.dataset.match : null;
     container.replaceChildren();
     state.matches.forEach((match, index) => {
       const button = document.createElement("button");
@@ -217,13 +236,16 @@
       button.addEventListener("click", () => {
         ui.match = index;
         ui.phase = "ready";
-        renderLab();
+        ui.provenance = false;
+        ui.recovered = false;
+        renderLab(true);
       });
       container.append(button);
     });
+    if (focusedMatch != null) container.querySelector(`[data-match="${focusedMatch}"]`)?.focus({ preventScroll: true });
   }
 
-  function renderLab() {
+  function renderLab(animate = false) {
     const state = states[ui.state];
     const match = state.matches[ui.match];
     const sourceGraph = document.getElementById("sourceGraph");
@@ -247,7 +269,7 @@
     document.getElementById("stateType").textContent = t(state.typeKey);
     document.getElementById("sourceFormula").textContent = state.formula;
     sourceGraph.setAttribute("aria-label", t(ui.state === "out" ? "a11y.sourceGraphOut" : "a11y.sourceGraphIn"));
-    drawGraph(sourceGraph, state, { hotEdges: [0, ui.match + 1], dimEdges: true });
+    drawGraph(sourceGraph, state, { hotEdges: [0, ui.match + 1], dimEdges: true, animate: animate && ui.phase === "ready" });
     buildMatchSwitch();
 
     if (ui.phase === "ready") {
@@ -264,7 +286,10 @@
       resultType.textContent = t("lab.awaiting");
     } else if (ui.phase === "named") {
       const named = orderedGraph(match.output, match.order);
-      drawGraph(resultGraph, named);
+      drawGraph(resultGraph, named, {
+        animate, supportEdges: ui.provenance ? [0, 1] : [],
+        supportVertex: ui.provenance ? 0 : undefined
+      });
       resultGraph.classList.remove("ghost");
       resultGraph.setAttribute("aria-hidden", "false");
       resultGraph.setAttribute("aria-label", t("a11y.resultGraphNamed", { name: "T", edges: edgeFormula(match.output) }));
@@ -277,7 +302,11 @@
       resultHeading.innerHTML = `<span>${t("lab.namedSuccessor")}</span> / T`;
       resultType.textContent = t("lab.namedSuccessor");
     } else {
-      drawGraph(resultGraph, orderedGraph(canonical.edges, canonical.order));
+      const vertex = match.order.indexOf(0);
+      drawGraph(resultGraph, orderedGraph(canonical.edges, canonical.order), {
+        animate, supportEdges: ui.provenance ? [vertex - 1, vertex] : [],
+        supportVertex: ui.provenance ? vertex : undefined
+      });
       resultGraph.classList.remove("ghost");
       resultGraph.setAttribute("aria-hidden", "false");
       resultGraph.setAttribute("aria-label", t("a11y.resultGraphCanonical"));
@@ -293,7 +322,59 @@
     }
 
     action.setAttribute("aria-label", actionText.textContent);
+    renderProvenance(animate);
     updateTracker();
+  }
+
+  function inverseAtSupport(edges, support) {
+    // Directed incidence of c→a→b fixes the inverse match on this exact support.
+    const outgoing = support.find(([from]) => support.some(([, to]) => from === to));
+    const incoming = support.find(([, to]) => to === outgoing[0]);
+    const [a, b] = outgoing;
+    const c = incoming[0];
+    const untouched = edges.filter(([from, to]) => !support.some(edge => edge[0] === from && edge[1] === to));
+    return { edges: [...untouched, [a, a], [b, c]], a, edge: [b, c] };
+  }
+
+  function renderProvenance(animate) {
+    const state = states[ui.state];
+    const match = state.matches[ui.match];
+    const available = ui.phase !== "ready";
+    const button = document.getElementById("provenanceButton");
+    const undo = document.getElementById("undoButton");
+    const details = document.getElementById("supportDetails");
+    const summary = document.getElementById("supportSummary");
+    const recovery = document.getElementById("recoveryPanel");
+    button.disabled = !available;
+    button.setAttribute("aria-pressed", String(ui.provenance));
+    button.textContent = t(ui.provenance ? "lab.hideProvenance" : "lab.showProvenance");
+    undo.disabled = !available || !ui.provenance || ui.recovered;
+    details.hidden = !available || !ui.provenance;
+    recovery.hidden = !available || !ui.provenance || !ui.recovered;
+    if (!available || !ui.provenance) {
+      summary.textContent = t(available ? "lab.provenanceHidden" : "lab.provenanceWaiting");
+      return;
+    }
+
+    const isCanonical = ui.phase === "canonical";
+    const vertex = isCanonical ? match.order.indexOf(0) : 0;
+    const support = isCanonical ? canonical.edges.slice(vertex - 1, vertex + 1) : match.output.slice(0, 2);
+    summary.textContent = t("lab.provenanceShown", { vertex });
+    document.getElementById("supportFormula").textContent = edgeFormula(support);
+    document.getElementById("relabelRow").hidden = !isCanonical;
+    document.getElementById("relabelMap").textContent = match.order.map((id, index) => `${id}↦${index}`).join(" · ");
+    if (!ui.recovered) return;
+
+    const inverse = inverseAtSupport(isCanonical ? canonical.edges : match.output, support);
+    const nodes = state.nodes.map(node => ({ ...node, id: isCanonical ? match.order.indexOf(node.id) : node.id }));
+    const graph = document.getElementById("recoveryGraph");
+    drawGraph(graph, { nodes, edges: inverse.edges }, { hotEdges: [1, 2], dimEdges: true, animate });
+    graph.setAttribute("aria-label", t("lab.restoredGraph", { state: state.name, edges: edgeFormula(inverse.edges) }));
+    document.getElementById("recoveryFormula").textContent = edgeFormula(inverse.edges, isCanonical);
+    document.getElementById("recoveryStatus").textContent = t("lab.recoveryStatus", { state: state.name });
+    document.getElementById("recoveryNote").textContent = t("lab.recoveryNote", {
+      vertex: inverse.a, edge: `(${inverse.edge.join(",")})`
+    });
   }
 
   function updateTracker() {
@@ -312,7 +393,9 @@
     if (ui.phase === "ready") ui.phase = "named";
     else if (ui.phase === "named") ui.phase = "canonical";
     else ui.phase = "ready";
-    renderLab();
+    ui.recovered = false;
+    if (ui.phase === "ready") ui.provenance = false;
+    renderLab(true);
   }
 
   function setupExperiment() {
@@ -321,10 +404,21 @@
         ui.state = button.dataset.state;
         ui.match = 0;
         ui.phase = "ready";
-        renderLab();
+        ui.provenance = false;
+        ui.recovered = false;
+        renderLab(true);
       });
     });
     document.getElementById("rewriteButton").addEventListener("click", advanceExperiment);
+    document.getElementById("provenanceButton").addEventListener("click", () => {
+      ui.provenance = !ui.provenance;
+      ui.recovered = false;
+      renderLab();
+    });
+    document.getElementById("undoButton").addEventListener("click", () => {
+      ui.recovered = true;
+      renderLab(true);
+    });
   }
 
   function setupCopy(buttonId, source, successKey) {

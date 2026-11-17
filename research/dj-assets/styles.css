@@ -240,11 +240,33 @@ h1 em, h2 em, blockquote em { color: var(--muted); font-style: normal; font-weig
 .result-panel .graph .edge { marker-end: url(#arrowResult); }
 .graph marker path { fill: #c8c9c2; }
 .graph .edge.hot { stroke: #fff; stroke-width: 3; }
+.graph .edge.support { stroke: #9de3c4; stroke-width: 4; }
 .graph .edge.dim { opacity: .32; }
 .graph .node circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; transition: fill .25s ease, stroke .25s ease; }
 .graph .node text { fill: var(--ink); font: 11px var(--mono); text-anchor: middle; dominant-baseline: middle; }
 .graph .node.hot circle { fill: var(--signal); stroke: var(--signal); }
 .graph .node.hot text { fill: var(--inverse); }
+.graph .node .support-ring { fill: none; stroke: #9de3c4; stroke-width: 2; stroke-dasharray: 4 3; }
+.graph .node .support-label { fill: #9de3c4; font-size: 14px; font-style: italic; }
+#recoveryGraph .edge { marker-end: url(#arrowRecovery); }
+.provenance-panel { padding: 24px; border-top: 1px solid var(--line); }
+.provenance-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.provenance-toolbar h3 { flex: 1 1 220px; margin: 0; font-size: 16px; font-weight: 500; }
+.provenance-toolbar button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; font: 10px var(--mono); cursor: pointer; }
+.provenance-toolbar button[aria-pressed="true"] { border-color: #9de3c4; color: #9de3c4; }
+.provenance-toolbar button:hover:not(:disabled) { background: var(--signal); color: var(--inverse); }
+.provenance-toolbar button:disabled { opacity: .4; cursor: default; }
+.provenance-panel > p { margin: 18px 0 0; color: var(--soft); font-size: 13px; }
+.support-details { display: flex; flex-wrap: wrap; gap: 16px 36px; margin-top: 20px; }
+.support-details p { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.support-details span, .recovery-label { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.support-details code { color: #9de3c4; font: 12px var(--mono); }
+.recovery-panel { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; }
+.recovery-panel h4 { margin: 14px 0; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.recovery-panel p { color: var(--soft); font-size: 13px; }
+.recovery-panel .inverse-scope { color: var(--muted); font-size: 12px; }
+.recovery-panel .graph { height: 210px; }
+.provenance-panel [hidden] { display: none; }
 .formula { min-height: 26px; text-align: center; color: var(--muted); font: 11px var(--mono); overflow-wrap: anywhere; }
 .rewrite-control { padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .rewrite-button {
@@ -484,6 +506,9 @@ footer { padding: 110px 0 30px; background: #151613; color: var(--ink); }
   .match-hint { width: 100%; margin-left: 0; }
   .graph-panel { padding: 16px; }
   .graph { height: 270px; }
+  .provenance-panel { padding: 20px 16px; }
+  .provenance-toolbar h3 { flex-basis: 100%; }
+  .recovery-panel { grid-template-columns: 1fr; gap: 12px; }
   .collision-tracker { grid-template-columns: 1fr; }
   .collision-tracker strong { justify-self: start; }
   .definition-grid { grid-template-columns: 1fr; }
