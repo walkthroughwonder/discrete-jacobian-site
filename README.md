@@ -19,10 +19,10 @@ Production URL: <https://edwinrosero.com/research/>
 The public Discrete Jacobian repository and its Zenodo archive (release v1.4.0) are the
 source of record for the splice collision, the corrected rigidity theorem and the
 classification of small rules. The AI+/CI− theorem of August is presented here with
-explicit hypotheses, proof mechanism, exact witness data, and claim boundaries. Its pinned FORM-3 source exists in the private working
-repository, but neither that source nor the theorem certificate is represented by
-the public repository or DOI; their public archival release is still pending.
-This repository contains only the website and does not expose the private notebook.
+explicit hypotheses, proof mechanism, exact witness data, and claim boundaries. Its proof
+is in the public repository since December 2026 (`PROOF_two_vertices.md` and
+`schedulers/lean/Sched/August.lean`), after release v1.4.0, and gets a DOI with the next
+release. This repository contains only the website.
 
 ## Run locally
 
@@ -65,14 +65,10 @@ this site without capturing or modifying that route.
 ## Evidence scope
 
 The page distinguishes proof-assistant coverage from human proofs, executable
-audits, bounded computation, and open questions. The AI+/CI− theorem has a
-Lean-checked `FORM-3` core: the delta-swap criterion, supported natural inverse
-reconstruction, the three distinct admissible count-rule orbits, and the exact
-`R₅₃` chain/antichain causal-poset witness.
-
-That formalization is deliberately narrower than the full theorem. Generic ambient
-graph matching, the six-edge causal-width bound, the `R₇₇` and `R₁₂₄` occurrence
-fixtures, and the decorated double-comatch obstruction remain outside Lean and are
-identified on the page as human-proved or executable evidence. The public DOI and
-public research repository do not yet archive this theorem or its
-`FORM-3` source; the page scopes reproduction and citation links accordingly.
+audits, bounded computation, and open questions. The AI+/CI− theorem is Lean-checked
+for graphs themselves, without Mathlib and without compiled code: the delta-swap
+criterion, the three rules among 136, the chain and antichain histories of all three
+rules, the six-edge bound, the three-vertex collisions, the obstruction on arbitrary
+graphs, and which changes of the setting get around it. Only the numbers of history
+classes (4 and 24) rest on computation, by two independent programs. The older partial
+formalization `FORM-3` is not needed any more.

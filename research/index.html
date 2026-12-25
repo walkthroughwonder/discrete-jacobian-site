@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20261224-rigidity" />
+    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20261225-audit" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -30,7 +30,7 @@
         "headline": "The Discrete Jacobian Program",
         "author": {"@type": "Person", "name": "Edwin Rosero"},
         "datePublished": "2026-07-27",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-25",
         "inLanguage": ["en", "fr", "es"],
         "url": "https://edwinrosero.com/research/",
         "isBasedOn": [
@@ -80,7 +80,7 @@
           <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Lean-checked cores</span></span>
           <span class="evidence-chip"><span data-i18n="status.working">Working draft</span></span>
           <span class="evidence-chip"><span data-i18n="status.review">Not peer reviewed</span></span>
-          <span class="hero-date">27.07.2026 – 24.12.2026</span>
+          <span class="hero-date">27.07.2026 – 25.12.2026</span>
         </div>
       </section>
 
@@ -180,7 +180,7 @@
               <p data-i18n="converse.intro">On the unbounded sector 𝒟₂ of finite directed multigraphs supported on at most two vertices, exactly three rules in the declared 3→3 grammar have at most one bare predecessor class for every target. Every one still admits complete chain and antichain histories with the same source and endpoint. Here 𝒟₂ names a domain, distinct from the project’s D2 closure condition below.</p>
               <div class="converse-status">
                 <span class="evidence-chip checked"><i></i><span data-i18n="converse.proved">PROVED / UNBOUNDED 𝒟₂</span></span>
-                <span class="evidence-chip checked"><i></i><span data-i18n="converse.leanCore">LEAN FORM-3 CORE</span></span>
+                <span class="evidence-chip checked"><i></i><span data-i18n="converse.leanCore">LEAN-CHECKED</span></span>
                 <span class="evidence-chip"><span data-i18n="converse.replay">EXACT OCCURRENCE REPLAY</span></span>
               </div>
             </div>
@@ -308,7 +308,7 @@
 
           <div class="obstruction-block reveal">
             <div class="obstruction-copy">
-              <span class="micro-label" data-i18n="converse.globalLabel">GLOBAL OBSTRUCTION / HAND PROOF</span>
+              <span class="micro-label" data-i18n="converse.globalLabel">GLOBAL OBSTRUCTION / LEAN-CHECKED</span>
               <h3 data-i18n="converse.globalTitle">Bare global injectivity fails when arbitrary positive context is allowed.</h3>
               <p data-i18n="converse.globalText">Place two rigidly tagged copies of the RHS inside one target Q. Reversing the left or right copy produces two predecessors. The tags pin every boundary role, so an isomorphism between those predecessors would force L = R—contradicting a genuinely state-changing rule.</p>
               <ul class="hypothesis-list">
@@ -326,21 +326,21 @@
           </div>
 
           <div class="escape-block reveal">
-            <div class="escape-intro"><span class="micro-label" data-i18n="converse.escapeLabel">WHERE TO LOOK NEXT</span><h3 data-i18n="converse.escapeTitle">Six escape routes change a hypothesis, not the conclusion by fiat.</h3></div>
+            <div class="escape-intro"><span class="micro-label" data-i18n="converse.escapeLabel">WHAT GETS AROUND IT</span><h3 data-i18n="converse.escapeTitle">Six hypotheses one could change. Not all of them help.</h3></div>
             <div class="escape-grid">
-              <article><span>01</span><h4 data-i18n="converse.escapeTyped">Typed rules</h4><p data-i18n="converse.escapeTypedText">Let types prevent the duplicated comatches used by the obstruction.</p></article>
-              <article><span>02</span><h4 data-i18n="converse.escapeNegative">Negative or induced matching</h4><p data-i18n="converse.escapeNegativeText">Allow context to disable a match rather than remaining purely positive.</p></article>
-              <article><span>03</span><h4 data-i18n="converse.escapeWhole">Whole-state rules</h4><p data-i18n="converse.escapeWholeText">Match the complete state, eliminating arbitrary untouched context.</p></article>
-              <article><span>04</span><h4 data-i18n="converse.escapeSupport">Exact-support provenance</h4><p data-i18n="converse.escapeSupportText">Observe the target together with the exact RHS occurrence support.</p></article>
-              <article><span>05</span><h4 data-i18n="converse.escapeVertex">Vertex-changing interfaces</h4><p data-i18n="converse.escapeVertexText">Leave the same-persistent-boundary setting of the theorem.</p></article>
-              <article><span>06</span><h4 data-i18n="converse.escapeSector">Context-restricted sectors</h4><p data-i18n="converse.escapeSectorText">Work in a natural invariant domain, such as 𝒟₂, that excludes arbitrary tags.</p></article>
+              <article><span>01</span><h4 data-i18n="converse.escapeTyped">Typed rules</h4><p data-i18n="converse.escapeTypedText">No help. Whatever types the vertices get, and whichever types an edge may join, the obstruction remains.</p></article>
+              <article><span>02</span><h4 data-i18n="converse.escapeNegative">Negative or induced matching</h4><p data-i18n="converse.escapeNegativeText">Induced matching does not help. A negative condition can: if matched vertices may have no other edge, no rule merges two states.</p></article>
+              <article><span>03</span><h4 data-i18n="converse.escapeWhole">Whole-state rules</h4><p data-i18n="converse.escapeWholeText">Helps, but only because such a rule acts on a single state.</p></article>
+              <article><span>04</span><h4 data-i18n="converse.escapeSupport">Exact-support provenance</h4><p data-i18n="converse.escapeSupportText">Helps, by definition: if the place of the last step is known, a semantically D1 rule lets one recover the state before it.</p></article>
+              <article><span>05</span><h4 data-i18n="converse.escapeVertex">Vertex-changing interfaces</h4><p data-i18n="converse.escapeVertexText">No help. A rule that creates or forgets vertices has unique predecessors only if it adds a separate piece and changes nothing else.</p></article>
+              <article><span>06</span><h4 data-i18n="converse.escapeSector">Context-restricted sectors</h4><p data-i18n="converse.escapeSectorText">Can help. On 𝒟₂ it does so for exactly three of the 136 rules.</p></article>
             </div>
           </div>
 
           <div class="claim-boundary reveal">
-            <article><span data-i18n="converse.provedLabel">WHAT IS ESTABLISHED</span><p data-i18n="converse.provedText">The unbounded 𝒟₂ delta criterion; the complete three-rule classification under explicit grammar caps; exact R₅₃ chain/antichain histories and sharp six-edge threshold; explicit three-vertex collisions; and the decorated-context obstruction under six stated hypotheses.</p></article>
-            <article><span data-i18n="converse.leanLabel">WHAT LEAN FORM-3 CHECKS</span><p data-i18n="converse.leanText">Lean checks the delta criterion, supported natural inverse reconstruction, the three distinct count-rule orbits, and the exact R₅₃ chain/antichain causal-poset witness. The generic ambient graph-match lift, six-edge width bound, R₇₇/R₁₂₄ fixtures, and global decorated-context obstruction remain outside Lean.</p></article>
-            <article><span data-i18n="converse.notClaimedLabel">WHAT IS NOT CLAIMED</span><p data-i18n="converse.notClaimedText">No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft; the public archival theorem and certificate release for this result is pending.</p></article>
+            <article><span data-i18n="converse.provedLabel">WHAT IS ESTABLISHED</span><p data-i18n="converse.provedText">The unbounded 𝒟₂ delta criterion; the complete three-rule classification under explicit grammar caps; exact chain and antichain histories for all three rules and the sharp six-edge threshold; explicit three-vertex collisions; the obstruction on arbitrary graphs; and which of the six changes above get around it.</p></article>
+            <article><span data-i18n="converse.leanLabel">WHAT LEAN CHECKS</span><p data-i18n="converse.leanText">Everything under “what is established”, for the graphs themselves, without Mathlib and without trusting compiled code. Only the numbers of history classes, four and twenty-four, rest on computation, by two independent programs.</p><a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/b2d8c1487613294ac5ca7e9ff251c51679bfe361/PROOF_two_vertices.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a><a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/b2d8c1487613294ac5ca7e9ff251c51679bfe361/schedulers/lean/Sched/August.lean" target="_blank" rel="noopener noreferrer"><span data-i18n="proof.inspect">Inspect the Lean file</span> ↗</a></article>
+            <article><span data-i18n="converse.notClaimedLabel">WHAT IS NOT CLAIMED</span><p data-i18n="converse.notClaimedText">No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft. The proof of this result is public since December 2026 and gets a DOI with the next release.</p></article>
           </div>
         </div>
       </section>
@@ -354,7 +354,7 @@
           <article><div><span data-i18n="definitions.d1sCode">D1 / SYNTACTIC</span><b data-i18n="evidence.necessary">NECESSARY</b></div><h3 data-i18n="definitions.d1sTitle">No matched vertex is forgotten</h3><p data-i18n="definitions.d1sText">Every variable on the left also occurs on the right: vars(L) ⊆ vars(R).</p></article>
           <article><div><span data-i18n="definitions.d1mCode">D1 / SEMANTIC</span><b data-i18n="evidence.primary">PRIMARY</b></div><h3 data-i18n="definitions.d1mTitle">Reverse readings agree at the comatch</h3><p data-i18n="definitions.d1mText">For an application, every reverse match supported on exactly the comatch edge instances reconstructs the same predecessor up to isomorphism.</p></article>
           <article><div><span data-i18n="definitions.d2Code">D2 / CLOSURE</span><b data-i18n="evidence.system">SYSTEM</b></div><h3 data-i18n="definitions.d2Title">The reverse rule is legal too</h3><p data-i18n="definitions.d2Text">A rule set is D2-closed when it contains the reverse of each rule and both directions satisfy D1.</p></article>
-          <article><div><span data-i18n="definitions.d3Code">D3 / CENSUS</span><b data-i18n="evidence.analogy">ANALOGY</b></div><h3 data-i18n="definitions.d3Title">The signature action is unimodular</h3><p data-i18n="definitions.d3Text">The induced integer action on selected local counts has determinant ±1. The splice rule preserves vertex and edge counts exactly.</p></article>
+          <article><div><span data-i18n="definitions.d3Code">D3 / CENSUS</span><b data-i18n="evidence.analogy">ANALOGY</b></div><h3 data-i18n="definitions.d3Title">The counts do not change</h3><p data-i18n="definitions.d3Text">Both sides of the rule have the same number of vertices and of edges, as in the splice rule. This condition neither implies D1 nor follows from it.</p></article>
         </div>
         <aside class="boundary-note reveal">
           <span data-i18n="definitions.boundaryLabel">DEFINITIONAL BOUNDARY</span>
@@ -423,7 +423,7 @@
               <tr><td>≤4V, ≤3E</td><td data-i18n="computation.row1pop">238 probe survivors</td><td data-i18n="computation.row1result">50 rules with ≥1 bounded-INDEPENDENT pair; 2 additional DOWNSTREAM-only candidates</td><td data-i18n="computation.row1note">86 independent pairs detected; 77 examples serialized</td></tr>
               <tr><td data-i18n="computation.censusTier">Census-preserving subset</td><td>105</td><td data-i18n="computation.row2result">16 independent + 2 downstream-only</td><td data-i18n="computation.row2note">12 of the 18 are policy-independent at their colliding states</td></tr>
               <tr><td>≤4V, ≤4E</td><td data-i18n="computation.row3pop">Same 238 survivors</td><td data-i18n="computation.row3result">182 min-successor collision candidates</td><td data-i18n="computation.row3note">Mutual-orbit filtered; INDEPENDENT/DOWNSTREAM split not computed</td></tr>
-              <tr><td>R2 / <span data-i18n="computation.multiway">multiway</span></td><td data-i18n="computation.row4pop">Archived selection of 226 one-rule systems</td><td data-i18n="computation.row4result">87 show merges</td><td data-i18n="computation.row4note">Exploratory run: seeds ≤4V/≤3E, depth ≤3, 300-state/seed and 6-vertex caps; current runner selection order is nondeterministic</td></tr>
+              <tr><td>R2 / <span data-i18n="computation.multiway">multiway</span></td><td data-i18n="computation.row4pop">All 238 probe survivors</td><td data-i18n="computation.row4result">92 show merges</td><td data-i18n="computation.row4note">60 different rules. Seeds ≤4V/≤3E, depth ≤3, at most 6 vertices. The July run gave 87 because it left out twelve entries by mistake</td></tr>
             </tbody>
           </table>
           <p data-i18n="computation.tableNote">These are finite-search results inside the stated rule universe, not asymptotic frequencies and not claims about graph-rewrite rules in general. The numbers count entries of the rule list, which contains some rules more than once: the 489, 238, 52 and 182 entries are 312, 159, 37 and 119 different rules.</p>
@@ -450,8 +450,8 @@
               <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/PROOF_rigidity.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a>
             </article>
             <div class="open-list">
-              <article><span class="proof-status lean"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span><h3 data-i18n="rigidity.converse">The converse, answered</h3><p data-i18n="rigidity.converseText">Ambiguity does not force a collision. Of the 1501 rules with one or two edges on each side, 17 never merge two states (13 change nothing, 4 add a separate edge), 18 do not under a well-chosen updating policy, and 1466 do under every policy.</p><a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/schedulers" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.list">See the complete list</span> ↗</a></article>
-              <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.goe">Dynamic Garden of Eden</h3><p data-i18n="rigidity.goeText">For an appropriate reverse-closed class of topology-changing systems, is surjectivity equivalent to pre-injectivity?</p></article>
+              <article><span class="proof-status lean"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span><h3 data-i18n="rigidity.converse">The converse, answered</h3><p data-i18n="rigidity.converseText">Ambiguity does not force a collision. A rule of any size never merges two states exactly if it adds a separate piece, possibly none, and changes nothing else. Of the 1501 rules with one or two edges on each side, 17 are of this kind, 18 do not merge states under a well-chosen updating policy, and 1466 do under every policy.</p><a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/schedulers" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.list">See the complete list</span> ↗</a></article>
+              <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.goe">Dynamic Garden of Eden</h3><p data-i18n="rigidity.goeText">Are reverse-closed systems surjective exactly if they are pre-injective? Not for finite states updated at one place at a time: ab → ba, aa → aa aa and aa aa → aa together reach every state that has an edge, and still merge two states. Open for infinite graphs and for updates at all places at once.</p><a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/b2d8c1487613294ac5ca7e9ff251c51679bfe361/PROOF_two_vertices.md#6-garden-of-eden" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a></article>
             </div>
           </div>
           <aside class="holdout-note reveal"><strong>39</strong><p data-i18n="rigidity.holdout">different rules (55 entries of the list) were history-ambiguous but showed no collision up to ≤5V, ≤4E. All are settled now: 1 never merges two states, 5 do not under a well-chosen policy, and 33 do under every policy. For 19 of these 33 a merge becomes unavoidable only with five edges, just beyond the tested range; for the other 14 the merged states can reach each other, and the search had set such cases aside.</p></aside>
@@ -474,7 +474,7 @@
         <div class="shell">
           <div class="section-head reveal">
             <div><p class="section-label light" data-i18n="reproduce.label">08 / Artifacts of release v1.4.0</p><h2 data-i18n-html="reproduce.title">The original result has<br /><em>a public trail.</em></h2></div>
-            <p data-i18n="reproduce.intro">The links below lead to release v1.4.0 of the public repository, with the splice collision, the corrected rigidity theorem and the complete list of small rules. The AI+/CI− theorem and the FORM-3 source are not part of that release or its DOI; their public archival is still pending.</p>
+            <p data-i18n="reproduce.intro">The links below lead to release v1.4.0 of the public repository, with the splice collision, the corrected rigidity theorem and the complete list of small rules. The proof of the AI+/CI− theorem was added to the repository after this release and gets a DOI with the next one.</p>
           </div>
 
           <div class="terminal reveal">
@@ -497,7 +497,7 @@
           </div>
 
           <div class="citation reveal">
-            <div><p class="section-label" data-i18n="citation.label">Citation / release v1.4.0</p><h3 data-i18n="citation.title">Cite release v1.4.0.</h3><p data-i18n="citation.note">This release contains the splice collision, the corrected rigidity theorem and the list of small rules. It does not contain the AI+/CI− theorem or FORM-3.</p></div>
+            <div><p class="section-label" data-i18n="citation.label">Citation / release v1.4.0</p><h3 data-i18n="citation.title">Cite release v1.4.0.</h3><p data-i18n="citation.note">This release contains the splice collision, the corrected rigidity theorem and the list of small rules. It does not yet contain the proof of the AI+/CI− theorem.</p></div>
             <div class="citation-code"><pre id="citationText" data-i18n="citation.text">Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.4.0: reversible schedulers, correction of the July theorem (v1.4.0). Zenodo. https://doi.org/10.5281/zenodo.25589366
 Concept DOI (all versions): https://doi.org/10.5281/zenodo.21630926
 Source commit: https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
@@ -517,7 +517,7 @@ Source commit: https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf8
       <div class="shell footer-bottom"><span data-i18n="footer.license">Open research · MIT licensed</span><span data-i18n="footer.status">Working draft · not peer reviewed</span><span>2026</span></div>
     </footer>
 
-    <script src="/research/dj-assets/translations.js?v=20261225-papers"></script>
-    <script src="/research/dj-assets/script.js?v=20261224-rigidity"></script>
+    <script src="/research/dj-assets/translations.js?v=20261225-papers-audit"></script>
+    <script src="/research/dj-assets/script.js?v=20261225-audit"></script>
   </body>
 </html>
