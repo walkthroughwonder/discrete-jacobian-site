@@ -412,6 +412,7 @@ h1 em, h2 em, blockquote em { color: var(--muted); font-style: normal; font-weig
 .claim-boundary article:last-child { border-right: 0; }
 .claim-boundary span { color: var(--soft); font: 9px var(--mono); letter-spacing: .09em; }
 .claim-boundary p { margin: 44px 0 0; color: var(--muted); font-size: 12px; }
+.claim-boundary a { width: fit-content; margin-top: 18px; display: flex; gap: 28px; border-bottom: 1px solid; color: var(--soft); text-decoration: none; font: 10px var(--mono); text-transform: uppercase; }
 
 .definitions, .computation, .positioning { padding: 150px 0; }
 .definition-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
