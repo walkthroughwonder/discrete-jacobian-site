@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20260805-converse" />
+    <link rel="stylesheet" href="/research/dj-assets/styles.css?v=20261224-rigidity" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -30,7 +30,7 @@
         "headline": "The Discrete Jacobian Program",
         "author": {"@type": "Person", "name": "Edwin Rosero"},
         "datePublished": "2026-07-27",
-        "dateModified": "2026-08-05",
+        "dateModified": "2026-12-24",
         "inLanguage": ["en", "fr", "es"],
         "url": "https://edwinrosero.com/research/",
         "isBasedOn": [
@@ -72,14 +72,14 @@
         <div class="eyebrow reveal"><span></span><span data-i18n="hero.eyebrow">THE DISCRETE JACOBIAN PROGRAM</span></div>
         <h1 class="reveal delay-1" data-i18n-html="hero.title">Local data can be complete.<br /><em>Global history can still be lost.</em></h1>
         <div class="hero-bottom reveal delay-2">
-          <p data-i18n-html="hero.deck">The newest result separates two notions of reversibility. On the full unbounded two-vertex sector, <strong>at most one predecessor class for any target</strong> can coexist with non-isomorphic complete causal histories.</p>
+          <p data-i18n-html="hero.deck">A second result separates two notions of reversibility. On the full unbounded two-vertex sector, <strong>at most one predecessor class for any target</strong> can coexist with non-isomorphic complete causal histories.</p>
           <a class="round-link" href="#converse" data-i18n-aria="a11y.explore"><span data-i18n-html="hero.explore">Explore<br />the new result</span><b>↓</b></a>
         </div>
         <div class="hero-meta reveal delay-2">
           <span class="evidence-chip checked"><i></i><span data-i18n="status.leanShort">Lean-checked cores</span></span>
           <span class="evidence-chip"><span data-i18n="status.working">Working draft</span></span>
           <span class="evidence-chip"><span data-i18n="status.review">Not peer reviewed</span></span>
-          <span class="hero-date">27.07.2026 — 05.08.2026</span>
+          <span class="hero-date">27.07.2026 – 24.12.2026</span>
         </div>
       </section>
 
@@ -339,7 +339,7 @@
           <div class="claim-boundary reveal">
             <article><span data-i18n="converse.provedLabel">WHAT IS ESTABLISHED</span><p data-i18n="converse.provedText">The unbounded 𝒟₂ delta criterion; the complete three-rule classification under explicit grammar caps; exact R₅₃ chain/antichain histories and sharp six-edge threshold; explicit three-vertex collisions; and the decorated-context obstruction under six stated hypotheses.</p></article>
             <article><span data-i18n="converse.leanLabel">WHAT LEAN FORM-3 CHECKS</span><p data-i18n="converse.leanText">Lean checks the delta criterion, supported natural inverse reconstruction, the three distinct count-rule orbits, and the exact R₅₃ chain/antichain causal-poset witness. The generic ambient graph-match lift, six-edge width bound, R₇₇/R₁₂₄ fixtures, and global decorated-context obstruction remain outside Lean.</p></article>
-            <article><span data-i18n="converse.notClaimedLabel">WHAT IS NOT CLAIMED</span><p data-i18n="converse.notClaimedText">No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft; the public archival theorem and certificate release for this newest result is pending.</p></article>
+            <article><span data-i18n="converse.notClaimedLabel">WHAT IS NOT CLAIMED</span><p data-i18n="converse.notClaimedText">No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft; the public archival theorem and certificate release for this result is pending.</p></article>
           </div>
         </div>
       </section>
@@ -384,7 +384,7 @@
               <span class="proof-status"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span>
               <h3>SpliceCollision.lean</h3>
               <p data-i18n="proof.leanText">The concrete model proves that both sources step, the sources are not isomorphic, and every successor of S₁ is isomorphic to every successor of S₂. It also proves terminality for successors of S₁. The file contains no <code>sorry</code>.</p>
-              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span data-i18n="proof.inspect">Inspect the Lean file</span> ↗</a>
+              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span data-i18n="proof.inspect">Inspect the Lean file</span> ↗</a>
             </div>
             <pre aria-label="Lean theorem excerpt" data-i18n-aria="a11y.code"><code><span>theorem</span> splice_collision :
   (∃ t, RStep S1 t) ∧ (∃ t, RStep S2 t) ∧
@@ -395,9 +395,9 @@
 
           <div class="proof-scope reveal">
             <article><span class="proof-status lean"><i></i><span data-i18n="proof.inLean">IN LEAN</span></span><ul><li data-i18n="proof.lean1">Concrete splice step relation</li><li data-i18n="proof.lean2">Non-isomorphism of S₁ and S₂</li><li data-i18n="proof.lean3">One shared successor isomorphism class</li><li data-i18n="proof.lean4">Terminality of S₁ successors</li></ul></article>
-            <article><span class="proof-status hand"><i></i><span data-i18n="proof.outsideLean">OUTSIDE THE LEAN FILE</span></span><ul><li data-i18n="proof.out1">Generic semantic-D1 infrastructure</li><li data-i18n="proof.out2">The general rigidity theorem</li><li data-i18n="proof.out3">The full computational search pipeline</li><li data-i18n="proof.out4">External peer review</li></ul></article>
+            <article><span class="proof-status hand"><i></i><span data-i18n="proof.outsideLean">OUTSIDE THE LEAN FILE</span></span><ul><li data-i18n="proof.out1">Generic semantic-D1 infrastructure</li><li data-i18n="proof.out2">The rigidity theorem, proved in a second Lean development</li><li data-i18n="proof.out3">The full computational search pipeline</li><li data-i18n="proof.out4">External peer review</li></ul></article>
           </div>
-          <p class="technical-note reveal" data-i18n="proof.techNote">Technical note: Lean uses Finset (ℕ × ℕ); the search engine uses edge multisets. The flagship lies in their common no-parallel-edge fragment. The repository does not currently pin a Lean/Mathlib version.</p>
+          <p class="technical-note reveal" data-i18n="proof.techNote">Technical note: Lean uses Finset (ℕ × ℕ); the search engine uses edge multisets. The flagship lies in their common no-parallel-edge fragment. The repository pins the Lean and Mathlib versions for this file.</p>
         </div>
       </section>
 
@@ -425,11 +425,11 @@
               <tr><td>R2 / <span data-i18n="computation.multiway">multiway</span></td><td data-i18n="computation.row4pop">Archived selection of 226 one-rule systems</td><td data-i18n="computation.row4result">87 show merges</td><td data-i18n="computation.row4note">Exploratory run: seeds ≤4V/≤3E, depth ≤3, 300-state/seed and 6-vertex caps; current runner selection order is nondeterministic</td></tr>
             </tbody>
           </table>
-          <p data-i18n="computation.tableNote">These are finite-search results inside the stated rule universe—not asymptotic frequencies and not claims about graph-rewrite rules in general.</p>
+          <p data-i18n="computation.tableNote">These are finite-search results inside the stated rule universe, not asymptotic frequencies and not claims about graph-rewrite rules in general. The numbers count entries of the rule list, which contains some rules more than once: the 489, 238, 52 and 182 entries are 312, 159, 37 and 119 different rules.</p>
         </div>
 
         <div class="pipeline reveal">
-          <article><span>01</span><h3 data-i18n="pipeline.enumerate">Enumerate</h3><p data-i18n="pipeline.enumerateText">Generate canonical rule representatives in classes A/B/B+.</p></article>
+          <article><span>01</span><h3 data-i18n="pipeline.enumerate">Enumerate</h3><p data-i18n="pipeline.enumerateText">Generate the rules of classes A/B/B+; some occur more than once.</p></article>
           <article><span>02</span><h3 data-i18n="pipeline.gate">Gate</h3><p data-i18n="pipeline.gateText">Apply syntactic and semantic-D1 probes to the bounded state set.</p></article>
           <article><span>03</span><h3 data-i18n="pipeline.classify">Classify</h3><p data-i18n="pipeline.classifyText">Canonicalize states and reject relabeling, orbit, and downstream artifacts.</p></article>
           <article><span>04</span><h3 data-i18n="pipeline.verify">Verify</h3><p data-i18n="pipeline.verifyText">Replay certificates with an independently implemented, self-tested verifier.</p></article>
@@ -439,21 +439,21 @@
       <section class="rigidity-section">
         <div class="shell">
           <p class="section-label light" data-i18n="rigidity.label">06 / Rigidity and open questions</p>
-          <blockquote class="reveal" data-i18n-html="rigidity.quote">History ambiguity is the exact obstruction<br /><em>in one direction.</em></blockquote>
+          <blockquote class="reveal" data-i18n-html="rigidity.quote">Every rule that changes something<br /><em>is ambiguous in some state.</em></blockquote>
           <div class="rigidity-grid reveal">
             <article class="theorem-card">
-              <span class="proof-status hand"><i></i><span data-i18n="evidence.hand">HAND PROOF</span></span>
-              <h3 data-i18n="rigidity.theorem">Rigidity theorem</h3>
-              <p data-i18n="rigidity.theoremText">If a rule is semantically D1 and history-unambiguous at every application, its one-step successor relation is injective on isomorphism classes, under every updating policy.</p>
-              <small data-i18n="rigidity.status">Elementary proof in PROOF_rigidity.md; not yet externally reviewed or Lean-formalized.</small>
-              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_rigidity.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a>
+              <span class="proof-status lean"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span>
+              <h3 data-i18n="rigidity.theorem">Rigidity theorem, corrected</h3>
+              <p data-i18n="rigidity.theoremText">If a rule is semantically D1 and one of its steps is history-unambiguous, the result of that step determines the state before it, up to isomorphism. This does not describe a class of safe rules: a rule is history-unambiguous at every application only if it changes nothing.</p>
+              <small data-i18n="rigidity.status">Corrected in December 2026: the July version drew a conclusion about whole rules that holds only for rules that change nothing. Both parts are proved in Lean 4 (rigidity_step, rigidity_rules). Not yet externally reviewed.</small>
+              <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/PROOF_rigidity.md" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.read">Read the proof</span> ↗</a>
             </article>
             <div class="open-list">
-              <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.converse">The converse</h3><p data-i18n="rigidity.converseText">Does a suitably independent form of history ambiguity force an eventual collision?</p></article>
+              <article><span class="proof-status lean"><i></i><span data-i18n="evidence.lean">LEAN-CHECKED</span></span><h3 data-i18n="rigidity.converse">The converse, answered</h3><p data-i18n="rigidity.converseText">Ambiguity does not force a collision. Of the 1501 rules with one or two edges on each side, 17 never merge two states (13 change nothing, 4 add a separate edge), 18 do not under a well-chosen updating policy, and 1466 do under every policy.</p><a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/schedulers" target="_blank" rel="noopener noreferrer"><span data-i18n="rigidity.list">See the complete list</span> ↗</a></article>
               <article><span class="proof-status open"><i></i><span data-i18n="evidence.open">OPEN</span></span><h3 data-i18n="rigidity.goe">Dynamic Garden of Eden</h3><p data-i18n="rigidity.goeText">For an appropriate reverse-closed class of topology-changing systems, is surjectivity equivalent to pre-injectivity?</p></article>
             </div>
           </div>
-          <aside class="holdout-note reveal"><strong>55</strong><p data-i18n="rigidity.holdout">rules were history-ambiguous but rigid at ≤4V, ≤4E; all remained rigid in the ≤5V, ≤4E holdout. Naive ambiguity is therefore not sufficient in the tested range.</p></aside>
+          <aside class="holdout-note reveal"><strong>39</strong><p data-i18n="rigidity.holdout">different rules (55 entries of the list) were history-ambiguous but showed no collision up to ≤5V, ≤4E. All are settled now: 1 never merges two states, 5 do not under a well-chosen policy, and 33 do under every policy. For 19 of these 33 a merge becomes unavoidable only with five edges, just beyond the tested range; for the other 14 the merged states can reach each other, and the search had set such cases aside.</p></aside>
         </div>
       </section>
 
@@ -472,8 +472,8 @@
       <section id="reproduce" class="reproduce-section">
         <div class="shell">
           <div class="section-head reveal">
-            <div><p class="section-label light" data-i18n="reproduce.label">08 / Original release artifacts</p><h2 data-i18n-html="reproduce.title">The original result has<br /><em>a public trail.</em></h2></div>
-            <p data-i18n="reproduce.intro">The links below reproduce the original splice and rigidity release. The newest AI+/CI− theorem and FORM-3 source are not represented by that DOI or repository and remain pending public archival release.</p>
+            <div><p class="section-label light" data-i18n="reproduce.label">08 / Artifacts of release v1.4.0</p><h2 data-i18n-html="reproduce.title">The original result has<br /><em>a public trail.</em></h2></div>
+            <p data-i18n="reproduce.intro">The links below lead to release v1.4.0 of the public repository, with the splice collision, the corrected rigidity theorem and the complete list of small rules. The AI+/CI− theorem and the FORM-3 source are not part of that release or its DOI; their public archival is still pending.</p>
           </div>
 
           <div class="terminal reveal">
@@ -482,24 +482,24 @@
 <span>$</span> python test_sanity.py
 <span>$</span> python verify_independent.py cert_flagship.json
 <span>$</span> python maxsweep.py</code></pre>
-            <p data-i18n="reproduce.toolchain">The Python checks require no third-party package. The repository publishes the zero-sorry Lean source, but does not pin lean-toolchain, lakefile, or a manifest; exact Lean replay from a clean clone is currently unavailable.</p>
+            <p data-i18n="reproduce.toolchain">The Python checks require no third-party package. The Lean versions are pinned in the repository: lean/ holds the splice collision (with Mathlib), schedulers/lean/ the rigidity theorem and the list of small rules (without Mathlib).</p>
           </div>
 
           <div class="artifact-grid reveal">
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/PROOF_flagship.md" target="_blank" rel="noopener noreferrer"><span>01 / MD</span><h3 data-i18n="artifacts.hand">Hand proof</h3><p data-i18n="artifacts.handText">Human-checkable splice argument</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span>02 / LEAN</span><h3 data-i18n="artifacts.lean">Lean formalization</h3><p data-i18n="artifacts.leanText">Concrete proof source; replay toolchain unpinned</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/DEFINITIONS.md" target="_blank" rel="noopener noreferrer"><span>03 / MD</span><h3 data-i18n="artifacts.defs">Definitions</h3><p data-i18n="artifacts.defsText">D1/D2/D3 and collision regimes</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/RESULTS.md" target="_blank" rel="noopener noreferrer"><span>04 / DATA</span><h3 data-i18n="artifacts.results">Results and logs</h3><p data-i18n="artifacts.resultsText">Tier-stamped computational findings</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/37302ea1feee5d86d30bc57f42dba0051597188d/phase1/verify_independent.py" target="_blank" rel="noopener noreferrer"><span>05 / PY</span><h3 data-i18n="artifacts.verifier">Independent verifier</h3><p data-i18n="artifacts.verifierText">Separate implementation with self-tests</p><b>↗</b></a>
-            <a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d/phase1" target="_blank" rel="noopener noreferrer"><span>06 / JSON</span><h3 data-i18n="artifacts.certs">Certificates</h3><p data-i18n="artifacts.certsText">13 distinct R1 + 1 deep R2</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/PROOF_flagship.md" target="_blank" rel="noopener noreferrer"><span>01 / MD</span><h3 data-i18n="artifacts.hand">Hand proof</h3><p data-i18n="artifacts.handText">Human-checkable splice argument</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/lean/SpliceCollision.lean" target="_blank" rel="noopener noreferrer"><span>02 / LEAN</span><h3 data-i18n="artifacts.lean">Lean formalization</h3><p data-i18n="artifacts.leanText">Concrete proof source; Lean and Mathlib pinned</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/DEFINITIONS.md" target="_blank" rel="noopener noreferrer"><span>03 / MD</span><h3 data-i18n="artifacts.defs">Definitions</h3><p data-i18n="artifacts.defsText">D1/D2/D3 and collision regimes</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/RESULTS.md" target="_blank" rel="noopener noreferrer"><span>04 / DATA</span><h3 data-i18n="artifacts.results">Results and logs</h3><p data-i18n="artifacts.resultsText">Tier-stamped computational findings</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/blob/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/phase1/verify_independent.py" target="_blank" rel="noopener noreferrer"><span>05 / PY</span><h3 data-i18n="artifacts.verifier">Independent verifier</h3><p data-i18n="artifacts.verifierText">Separate implementation with self-tests</p><b>↗</b></a>
+            <a href="https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5/phase1" target="_blank" rel="noopener noreferrer"><span>06 / JSON</span><h3 data-i18n="artifacts.certs">Certificates</h3><p data-i18n="artifacts.certsText">13 distinct R1 + 1 deep R2</p><b>↗</b></a>
             <a href="https://edwinrosero.com/research/app/" class="featured-artifact"><span>07 / WEBGL</span><h3 data-i18n="artifacts.lab">Multiway research lab</h3><p data-i18n="artifacts.labText">Open the related interactive Wolfram-model explorer</p><b>→</b></a>
           </div>
 
           <div class="citation reveal">
-            <div><p class="section-label" data-i18n="citation.label">Citation / original release</p><h3 data-i18n="citation.title">Cite the registered original release only.</h3><p data-i18n="citation.note">The DOI below does not yet archive the newest AI+/CI− theorem or FORM-3. Archived v1.0.0 also predates the rigidity theorem; cite its pinned source commit where relevant.</p></div>
-            <div class="citation-code"><pre id="citationText" data-i18n="citation.text">Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.0.0 — the splice collision (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.21630927
+            <div><p class="section-label" data-i18n="citation.label">Citation / release v1.4.0</p><h3 data-i18n="citation.title">Cite release v1.4.0.</h3><p data-i18n="citation.note">This release contains the splice collision, the corrected rigidity theorem and the list of small rules. It does not contain the AI+/CI− theorem or FORM-3.</p></div>
+            <div class="citation-code"><pre id="citationText" data-i18n="citation.text">Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.4.0: reversible schedulers, correction of the July theorem (v1.4.0). Zenodo. https://doi.org/10.5281/zenodo.25589366
 Concept DOI (all versions): https://doi.org/10.5281/zenodo.21630926
-Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/discrete-jacobian/tree/37302ea1feee5d86d30bc57f42dba0051597188d" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
+Source commit: https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5</pre><button type="button" id="copyCitation" data-i18n="actions.copyCitation">Copy citation</button><a class="citation-source" href="https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5" target="_blank" rel="noopener noreferrer"><span data-i18n="citation.commitLink">Open pinned source commit</span> ↗</a></div>
           </div>
         </div>
       </section>
@@ -516,7 +516,7 @@ Rigidity source: https://github.com/walkthroughwonder/discrete-jacobian/tree/373
       <div class="shell footer-bottom"><span data-i18n="footer.license">Open research · MIT licensed</span><span data-i18n="footer.status">Working draft · not peer reviewed</span><span>2026</span></div>
     </footer>
 
-    <script src="/research/dj-assets/translations.js?v=20260805-converse"></script>
-    <script src="/research/dj-assets/script.js?v=20260805-converse"></script>
+    <script src="/research/dj-assets/translations.js?v=20261224-rigidity"></script>
+    <script src="/research/dj-assets/script.js?v=20261224-rigidity"></script>
   </body>
 </html>
