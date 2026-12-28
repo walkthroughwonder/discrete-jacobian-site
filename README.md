@@ -16,13 +16,12 @@ Production URL: <https://edwinrosero.com/research/>
   motion and the texture layer are disabled on phones
 - No application dependencies or build step
 
-The public Discrete Jacobian repository and its Zenodo archive (release v1.4.0) are the
-source of record for the splice collision, the corrected rigidity theorem and the
-classification of small rules. The AI+/CI− theorem of August is presented here with
-explicit hypotheses, proof mechanism, exact witness data, and claim boundaries. Its proof
-is in the public repository since December 2026 (`PROOF_two_vertices.md` and
-`schedulers/lean/Sched/August.lean`), after release v1.4.0, and gets a DOI with the next
-release. This repository contains only the website.
+The public Discrete Jacobian repository and its Zenodo archive (release v1.5.0) are the
+source of record for the splice collision, the corrected rigidity theorem, the
+classification of small rules and the AI+/CI− theorem of August (`PROOF_two_vertices.md`
+and `schedulers/lean/Sched/August.lean`). The theorem is presented here with explicit
+hypotheses, proof mechanism, exact witness data, and claim boundaries. This repository
+contains only the website.
 
 ## Run locally
 
