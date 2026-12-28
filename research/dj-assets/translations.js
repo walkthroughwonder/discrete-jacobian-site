@@ -222,7 +222,7 @@
         leanLabel: "WHAT LEAN CHECKS",
         leanText: "Everything under “what is established”, for the graphs themselves, without Mathlib and without trusting compiled code. Only the numbers of history classes, four and twenty-four, rest on computation, by two independent programs.",
         notClaimedLabel: "WHAT IS NOT CLAIMED",
-        notClaimedText: "No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft. The proof of this result is public since December 2026 and gets a DOI with the next release.",
+        notClaimedText: "No theorem about physical spacetime, the polynomial Jacobian conjecture, every graph-rewriting formalism, or any continuum limit. The work remains a non-peer-reviewed research draft. The proof of this result is archived with a DOI in release v1.5.0.",
       },
       definitions: {
         label: "03 / Definitions and scope",
@@ -326,7 +326,7 @@
         converseText: "Ambiguity does not force a collision. A rule of any size never merges two states exactly if it adds a separate piece, possibly none, and changes nothing else. Of the 1501 rules with one or two edges on each side, 17 are of this kind, 18 do not merge states under a well-chosen updating policy, and 1466 do under every policy.",
         list: "See the complete list",
         goe: "Dynamic Garden of Eden",
-        goeText: "Are reverse-closed systems surjective exactly if they are pre-injective? Not for finite states updated at one place at a time: ab → ba, aa → aa aa and aa aa → aa together reach every state that has an edge, and still merge two states. Open for infinite graphs and for updates at all places at once.",
+        goeText: "Are reverse-closed systems surjective exactly if they are pre-injective? Not for updates at one place at a time, on finite or infinite graphs: ab → ba, aa → aa aa and aa aa → aa together reach every state that has an edge, and still merge two states. For updates at all places at once, the answer is known from cellular automata as long as the graph never changes. The question is open if the graph changes.",
         holdout: "different rules (55 entries of the list) were history-ambiguous but showed no collision up to ≤5V, ≤4E. All are settled now: 1 never merges two states, 5 do not under a well-chosen policy, and 33 do under every policy. For 19 of these 33 a merge becomes unavoidable only with five edges, just beyond the tested range; for the other 14 the merged states can reach each other, and the search had set such cases aside.",
       },
       positioning: {
@@ -341,10 +341,10 @@
         dpoText: "Their categorical treatment supplies the adhesive-category and double-pushout setting used as the project’s reference semantics.",
       },
       reproduce: {
-        label: "08 / Artifacts of release v1.4.0",
+        label: "08 / Artifacts of release v1.5.0",
         title: "The original result has<br /><em>a public trail.</em>",
-        intro: "The links below lead to release v1.4.0 of the public repository, with the splice collision, the corrected rigidity theorem and the complete list of small rules. The proof of the AI+/CI− theorem was added to the repository after this release and gets a DOI with the next one.",
-        toolchain: "The Python checks require no third-party package. The Lean versions are pinned in the repository: lean/ holds the splice collision (with Mathlib), schedulers/lean/ the rigidity theorem and the list of small rules (without Mathlib).",
+        intro: "The links below lead to release v1.5.0 of the public repository, with the splice collision, the corrected rigidity theorem, the complete list of small rules and the proof of the AI+/CI− theorem.",
+        toolchain: "The Python checks require no third-party package. The Lean versions are pinned in the repository: lean/ holds the splice collision (with Mathlib), schedulers/lean/ the rigidity theorem, the list of small rules and the AI+/CI− theorem (without Mathlib).",
       },
       artifacts: {
         hand: "Hand proof",
@@ -363,10 +363,10 @@
         labText: "Open the related interactive Wolfram-model explorer",
       },
       citation: {
-        label: "Citation / release v1.4.0",
-        title: "Cite release v1.4.0.",
-        note: "This release contains the splice collision, the corrected rigidity theorem and the list of small rules. It does not yet contain the proof of the AI+/CI− theorem.",
-        text: "Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.4.0: reversible schedulers, correction of the July theorem (v1.4.0). Zenodo. https://doi.org/10.5281/zenodo.25589366\nConcept DOI (all versions): https://doi.org/10.5281/zenodo.21630926\nSource commit: https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5",
+        label: "Citation / release v1.5.0",
+        title: "Cite release v1.5.0.",
+        note: "This release contains the splice collision, the corrected rigidity theorem, the list of small rules and the proof of the AI+/CI− theorem.",
+        text: "Rosero, Edwin. (2026). Discrete Jacobian: local invertibility and information loss in graph rewriting (v1.5.0). Zenodo. https://doi.org/10.5281/zenodo.25724801\nConcept DOI (all versions): https://doi.org/10.5281/zenodo.21630926\nSource commit: https://github.com/walkthroughwonder/discrete-jacobian/tree/779576a961d8b625e11c9d56fdb7f639d8b03423",
         commitLink: "Open pinned source commit",
       },
       actions: {
@@ -608,7 +608,7 @@
         leanLabel: "CE QUE LEAN VÉRIFIE",
         leanText: "Tout ce qui figure sous « ce qui est établi », pour les graphes eux-mêmes, sans Mathlib et sans faire confiance à du code compilé. Seuls les nombres de classes d’histoires, quatre et vingt-quatre, reposent sur le calcul, par deux programmes indépendants.",
         notClaimedLabel: "CE QUI N’EST PAS AFFIRMÉ",
-        notClaimedText: "Aucun théorème sur l’espace-temps physique, la conjecture jacobienne polynomiale, tous les formalismes de réécriture de graphes ou une limite continue. Le travail reste un projet de recherche non évalué par les pairs. La preuve de ce résultat est publique depuis décembre 2026 et recevra un DOI avec la prochaine version.",
+        notClaimedText: "Aucun théorème sur l’espace-temps physique, la conjecture jacobienne polynomiale, tous les formalismes de réécriture de graphes ou une limite continue. Le travail reste un projet de recherche non évalué par les pairs. La preuve de ce résultat est archivée avec un DOI dans la version v1.5.0.",
       },
       definitions: {
         label: "03 / Définitions et portée",
@@ -712,7 +712,7 @@
         converseText: "L’ambiguïté n’impose pas de collision. Une règle de taille quelconque ne fusionne jamais deux états exactement lorsqu’elle ajoute un morceau séparé, éventuellement vide, sans rien changer d’autre. Parmi les 1501 règles ayant une ou deux arêtes de chaque côté, 17 sont de ce type, 18 ne fusionnent pas d’états sous une politique de mise à jour bien choisie et 1466 en fusionnent sous toute politique.",
         list: "Voir la liste complète",
         goe: "Jardin d’Éden dynamique",
-        goeText: "Les systèmes fermés par inversion sont-ils surjectifs exactement lorsqu’ils sont pré-injectifs ? Non pour des états finis mis à jour en un seul endroit à la fois : ab → ba, aa → aa aa et aa aa → aa atteignent ensemble tout état ayant une arête et fusionnent pourtant deux états. La question reste ouverte pour les graphes infinis et pour les mises à jour simultanées en tout endroit.",
+        goeText: "Les systèmes fermés par inversion sont-ils surjectifs exactement lorsqu’ils sont pré-injectifs ? Non pour des mises à jour en un seul endroit à la fois, sur des graphes finis ou infinis : ab → ba, aa → aa aa et aa aa → aa atteignent ensemble tout état ayant une arête et fusionnent pourtant deux états. Pour des mises à jour simultanées en tout endroit, la réponse est connue grâce aux automates cellulaires tant que le graphe ne change jamais. La question reste ouverte si le graphe change.",
         holdout: "règles différentes (55 entrées de la liste) étaient ambiguës quant à leur historique mais ne montraient aucune collision jusqu’à ≤5V, ≤4E. Toutes sont désormais tranchées : 1 ne fusionne jamais deux états, 5 n’en fusionnent pas sous une politique bien choisie et 33 en fusionnent sous toute politique. Pour 19 de ces 33 règles, une fusion ne devient inévitable qu’avec cinq arêtes, juste au-delà du domaine testé ; pour les 14 autres, les états fusionnés sont accessibles l’un depuis l’autre, cas que la recherche avait écarté.",
       },
       positioning: {
@@ -727,10 +727,10 @@
         dpoText: "Leur traitement catégorique fournit le cadre des catégories adhésives et du double pushout pris comme sémantique de référence par le projet.",
       },
       reproduce: {
-        label: "08 / Artefacts de la version v1.4.0",
+        label: "08 / Artefacts de la version v1.5.0",
         title: "Le résultat initial possède<br /><em>une trace publique.</em>",
-        intro: "Les liens ci-dessous mènent à la version v1.4.0 du dépôt public, avec la collision par épissure, le théorème de rigidité corrigé et la liste complète des petites règles. La preuve du théorème IA+/IC− a été ajoutée au dépôt après cette version et recevra un DOI avec la suivante.",
-        toolchain: "Les vérifications Python ne requièrent aucun paquet tiers. Les versions de Lean sont fixées dans le dépôt : lean/ contient la collision par épissure (avec Mathlib), schedulers/lean/ le théorème de rigidité et la liste des petites règles (sans Mathlib).",
+        intro: "Les liens ci-dessous mènent à la version v1.5.0 du dépôt public, avec la collision par épissure, le théorème de rigidité corrigé, la liste complète des petites règles et la preuve du théorème IA+/IC−.",
+        toolchain: "Les vérifications Python ne requièrent aucun paquet tiers. Les versions de Lean sont fixées dans le dépôt : lean/ contient la collision par épissure (avec Mathlib), schedulers/lean/ le théorème de rigidité, la liste des petites règles et le théorème IA+/IC− (sans Mathlib).",
       },
       artifacts: {
         hand: "Preuve manuelle",
@@ -749,10 +749,10 @@
         labText: "Ouvrir l’explorateur interactif associé du modèle de Wolfram",
       },
       citation: {
-        label: "Citation / version v1.4.0",
-        title: "Citez la version v1.4.0.",
-        note: "Cette version contient la collision par épissure, le théorème de rigidité corrigé et la liste des petites règles. Elle ne contient pas encore la preuve du théorème IA+/IC−.",
-        text: "Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.4.0: reversible schedulers, correction of the July theorem (v1.4.0). Zenodo. https://doi.org/10.5281/zenodo.25589366\nDOI conceptuel (toutes versions) : https://doi.org/10.5281/zenodo.21630926\nCommit source : https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5",
+        label: "Citation / version v1.5.0",
+        title: "Citez la version v1.5.0.",
+        note: "Cette version contient la collision par épissure, le théorème de rigidité corrigé, la liste des petites règles et la preuve du théorème IA+/IC−.",
+        text: "Rosero, Edwin. (2026). Discrete Jacobian: local invertibility and information loss in graph rewriting (v1.5.0). Zenodo. https://doi.org/10.5281/zenodo.25724801\nDOI conceptuel (toutes versions) : https://doi.org/10.5281/zenodo.21630926\nCommit source : https://github.com/walkthroughwonder/discrete-jacobian/tree/779576a961d8b625e11c9d56fdb7f639d8b03423",
         commitLink: "Ouvrir le commit source figé",
       },
       actions: {
@@ -994,7 +994,7 @@
         leanLabel: "QUÉ VERIFICA LEAN",
         leanText: "Todo lo que figura en «qué está establecido», para los grafos mismos, sin Mathlib y sin confiar en código compilado. Solo los números de clases de historias, cuatro y veinticuatro, se basan en el cálculo, con dos programas independientes.",
         notClaimedLabel: "QUÉ NO SE AFIRMA",
-        notClaimedText: "Ningún teorema sobre el espacio-tiempo físico, la conjetura jacobiana polinómica, todos los formalismos de reescritura de grafos ni un límite continuo. El trabajo sigue siendo un borrador sin revisión por pares. La prueba de este resultado es pública desde diciembre de 2026 y recibirá un DOI con la próxima versión.",
+        notClaimedText: "Ningún teorema sobre el espacio-tiempo físico, la conjetura jacobiana polinómica, todos los formalismos de reescritura de grafos ni un límite continuo. El trabajo sigue siendo un borrador sin revisión por pares. La prueba de este resultado está archivada con un DOI en la versión v1.5.0.",
       },
       definitions: {
         label: "03 / Definiciones y alcance",
@@ -1098,7 +1098,7 @@
         converseText: "La ambigüedad no obliga a una colisión. Una regla de cualquier tamaño nunca fusiona dos estados exactamente cuando añade una pieza separada, posiblemente vacía, y no cambia nada más. De las 1501 reglas con una o dos aristas en cada lado, 17 son de este tipo, 18 no fusionan estados bajo una política de actualización bien elegida y 1466 los fusionan bajo cualquier política.",
         list: "Ver la lista completa",
         goe: "Jardín del Edén dinámico",
-        goeText: "¿Son sobreyectivos los sistemas cerrados bajo inversión exactamente cuando son preinyectivos? No para estados finitos actualizados en un solo lugar cada vez: ab → ba, aa → aa aa y aa aa → aa alcanzan juntas todo estado que tenga una arista y aun así fusionan dos estados. Queda abierta para grafos infinitos y para actualizaciones simultáneas en todos los lugares.",
+        goeText: "¿Son sobreyectivos los sistemas cerrados bajo inversión exactamente cuando son preinyectivos? No para actualizaciones en un solo lugar cada vez, en grafos finitos o infinitos: ab → ba, aa → aa aa y aa aa → aa alcanzan juntas todo estado que tenga una arista y aun así fusionan dos estados. Para actualizaciones simultáneas en todos los lugares, la respuesta se conoce por los autómatas celulares mientras el grafo no cambie nunca. La pregunta queda abierta si el grafo cambia.",
         holdout: "reglas distintas (55 entradas de la lista) tenían ambigüedad de historial pero no mostraban ninguna colisión hasta ≤5V, ≤4E. Ahora todas están resueltas: 1 nunca fusiona dos estados, 5 no los fusionan bajo una política bien elegida y 33 los fusionan bajo cualquier política. En 19 de estas 33, una fusión solo se vuelve inevitable con cinco aristas, justo más allá del rango examinado; en las otras 14, los estados fusionados son alcanzables uno desde el otro, casos que la búsqueda había apartado.",
       },
       positioning: {
@@ -1113,10 +1113,10 @@
         dpoText: "Su tratamiento categórico proporciona el marco de categorías adhesivas y doble pushout que el proyecto toma como semántica de referencia.",
       },
       reproduce: {
-        label: "08 / Artefactos de la versión v1.4.0",
+        label: "08 / Artefactos de la versión v1.5.0",
         title: "El resultado original tiene<br /><em>un rastro público.</em>",
-        intro: "Los enlaces siguientes llevan a la versión v1.4.0 del repositorio público, con la colisión por empalme, el teorema de rigidez corregido y la lista completa de reglas pequeñas. La prueba del teorema IA+/IC− se añadió al repositorio después de esta versión y recibirá un DOI con la siguiente.",
-        toolchain: "Las comprobaciones en Python no requieren paquetes de terceros. Las versiones de Lean están fijadas en el repositorio: lean/ contiene la colisión por empalme (con Mathlib) y schedulers/lean/ el teorema de rigidez y la lista de reglas pequeñas (sin Mathlib).",
+        intro: "Los enlaces siguientes llevan a la versión v1.5.0 del repositorio público, con la colisión por empalme, el teorema de rigidez corregido, la lista completa de reglas pequeñas y la prueba del teorema IA+/IC−.",
+        toolchain: "Las comprobaciones en Python no requieren paquetes de terceros. Las versiones de Lean están fijadas en el repositorio: lean/ contiene la colisión por empalme (con Mathlib) y schedulers/lean/ el teorema de rigidez, la lista de reglas pequeñas y el teorema IA+/IC− (sin Mathlib).",
       },
       artifacts: {
         hand: "Prueba manual",
@@ -1135,10 +1135,10 @@
         labText: "Abrir el explorador interactivo relacionado del modelo de Wolfram",
       },
       citation: {
-        label: "Cita / versión v1.4.0",
-        title: "Cite la versión v1.4.0.",
-        note: "Esta versión contiene la colisión por empalme, el teorema de rigidez corregido y la lista de reglas pequeñas. Todavía no contiene la prueba del teorema IA+/IC−.",
-        text: "Rosero, Edwin. (2026). walkthroughwonder/discrete-jacobian: v1.4.0: reversible schedulers, correction of the July theorem (v1.4.0). Zenodo. https://doi.org/10.5281/zenodo.25589366\nDOI conceptual (todas las versiones): https://doi.org/10.5281/zenodo.21630926\nCommit fuente: https://github.com/walkthroughwonder/discrete-jacobian/tree/4edf89c6e10198cd4b08d13d0cc66f4cfcf0a5b5",
+        label: "Cita / versión v1.5.0",
+        title: "Cite la versión v1.5.0.",
+        note: "Esta versión contiene la colisión por empalme, el teorema de rigidez corregido, la lista de reglas pequeñas y la prueba del teorema IA+/IC−.",
+        text: "Rosero, Edwin. (2026). Discrete Jacobian: local invertibility and information loss in graph rewriting (v1.5.0). Zenodo. https://doi.org/10.5281/zenodo.25724801\nDOI conceptual (todas las versiones): https://doi.org/10.5281/zenodo.21630926\nCommit fuente: https://github.com/walkthroughwonder/discrete-jacobian/tree/779576a961d8b625e11c9d56fdb7f639d8b03423",
         commitLink: "Abrir el commit fuente fijado",
       },
       actions: {
