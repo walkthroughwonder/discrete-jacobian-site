@@ -57,6 +57,7 @@
         proof: "Proof",
         computation: "Computation",
         reproduce: "Reproduce",
+        papers: "Papers",
         source: "Original source",
       },
       status: {
@@ -379,6 +380,7 @@
       footer: {
         program: "THE DISCRETE JACOBIAN PROGRAM",
         title: "Local data can be complete.<br />Global history can still be lost.",
+        papers: "Zenodo records",
         doi: "Original concept DOI",
         github: "Original research repository",
         comment: "Comments and corrections",
@@ -443,6 +445,7 @@
         proof: "Preuve",
         computation: "Calcul",
         reproduce: "Reproduire",
+        papers: "Articles",
         source: "Source initiale",
       },
       status: {
@@ -765,6 +768,7 @@
       footer: {
         program: "LE PROGRAMME DU JACOBIEN DISCRET",
         title: "Les données locales peuvent être complètes.<br />L’historique global peut néanmoins se perdre.",
+        papers: "Notices Zenodo",
         doi: "DOI conceptuel initial",
         github: "Dépôt de recherche initial",
         comment: "Commentaires et corrections",
@@ -829,6 +833,7 @@
         proof: "Prueba",
         computation: "Cómputo",
         reproduce: "Reproducir",
+        papers: "Artículos",
         source: "Fuente original",
       },
       status: {
@@ -1151,6 +1156,7 @@
       footer: {
         program: "EL PROGRAMA DEL JACOBIANO DISCRETO",
         title: "Los datos locales pueden estar completos.<br />El historial global aun así puede perderse.",
+        papers: "Registros Zenodo",
         doi: "DOI conceptual original",
         github: "Repositorio de investigación original",
         comment: "Comentarios y correcciones",
